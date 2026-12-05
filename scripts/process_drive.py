@@ -57,10 +57,13 @@ def frames(clip, workspace):
 
 
 def assess(clip, workspace):
+    api_key = os.environ["OPENAI_API_KEY"].strip()
+    if not api_key or any(character.isspace() for character in api_key):
+        raise ValueError("OPENAI_API_KEY must contain a single API key")
     properties = {skill: {"type": "string", "enum": list(STATUSES)} for skill in SKILLS}
     properties["summary"] = {"type": "string"}
     response = request_json(
-        "https://api.openai.com/v1/responses", token=os.environ["OPENAI_API_KEY"],
+        "https://api.openai.com/v1/responses", token=api_key,
         content_type="application/json",
         body=json.dumps({
             "model": os.getenv("OPENAI_MODEL") or MODEL,
