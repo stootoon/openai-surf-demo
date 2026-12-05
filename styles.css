@@ -27,9 +27,9 @@ button { font: inherit; }
   gap: 16px;
 }
 .brand { font-family: Georgia, serif; font-size: 1.5rem; font-weight: bold; }
-.brand, .viso { text-decoration: none; }
-.viso { padding: 7px 13px; border: 1px solid #82a8ab; border-radius: 8px; font-size: .875rem; }
-.viso:hover { background: #25505b; }
+.brand, .provider { text-decoration: none; }
+.provider { padding: 7px 13px; border: 1px solid #82a8ab; border-radius: 8px; font-size: .875rem; }
+.provider:hover { background: #25505b; }
 .site-header :focus-visible { outline-color: #fff; }
 .intro { padding-block: clamp(32px, 6vw, 72px) 32px; }
 .eyebrow { color: var(--teal); font-weight: 750; font-size: .875rem; letter-spacing: .13em; }
@@ -94,3 +94,5 @@ footer { border-top: 1px solid var(--line); padding-block: 18px; display: flex; 
 }
 
 .insufficient_evidence { --status-color: #566975; }
+
+#region { margin: 0 0 0.75rem 0.25rem; font: inherit; }

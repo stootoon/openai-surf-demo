@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An experimental computer vision demo for beginner surfers in Cornwall.">
-  <title>First Break — Cornwall surf demo</title>
+  <meta name="description" content="An experimental computer vision demo for beginner surfers in Cornwall and California.">
+  <title>First Break — Cornwall and California surf demo</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
   <link rel="stylesheet" href="./styles.css">
   <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
@@ -14,23 +14,24 @@
   <header class="site-header">
     <div class="shell header-inner">
       <a class="brand" href="./">First Break</a>
-      <a id="viso-link" class="viso" href="https://viso.ai/">Powered by <strong>Viso.ai</strong></a>
+      <a class="provider" href="https://openai.com/api/">Powered by <strong>OpenAI</strong></a>
     </div>
   </header>
   <main class="shell">
     <section class="intro" aria-labelledby="title">
-      <p class="eyebrow">CORNWALL SURF DEMO</p>
+      <p class="eyebrow">CORNWALL &amp; CALIFORNIA SURF DEMO</p>
       <h1 id="title">Find your first wave.</h1>
-      <p>Explore how computer vision could help beginners spot gentler surf along the Cornish coast.</p>
+      <p>Explore how computer vision could help beginners spot gentler surf in Cornwall and California.</p>
     </section>
     <section aria-labelledby="conditions">
       <div class="section-heading">
         <h2 id="conditions">Explore the coast</h2>
         <span id="data-status" class="mock">Mock data · No live analysis</span>
       </div>
+      <label for="region">Coast</label> <select id="region"></select>
       <div class="dashboard">
         <div class="map-panel">
-          <div id="map" role="region" aria-label="Interactive map of Cornwall surf conditions"></div>
+          <div id="map" role="region" aria-label="Interactive map of surf conditions"></div>
           <p id="map-status" hidden></p>
           <ul id="legend" class="legend" aria-label="Surf suitability legend"></ul>
         </div>
@@ -45,17 +46,16 @@
     </section>
     <section class="how" aria-labelledby="how-title">
       <h2 id="how-title">How it works</h2>
-      <p>The demo shows what the proposed webcam-to-map workflow could produce. Each beach shows whether its recommendation comes from webcam analysis or mock data.</p>
+      <p>Each beach shows whether its recommendation comes from an analysed clip or mock data.</p>
       <div class="steps">
-        <div><h3>Capture a snapshot</h3><p>A scheduled job will capture imagery from beach webcams with permission.</p></div>
-        <div><h3>Read the waves</h3><p>Viso.ai will look for visible cues such as how consistently waves break and whether the water appears choppy.</p></div>
-        <div><h3>Refresh the map</h3><p>The job will write the latest recommendation, explanation and analysis time to a JSON file.</p></div>
+        <div><h3>Capture a clip</h3><p>A script records a short webcam clip and uploads it to Google Drive.</p></div>
+        <div><h3>Read the waves</h3><p>OpenAI analyses a sequence of frames for visible breakers, whitewater and chop.</p></div>
+        <div><h3>Refresh the map</h3><p>The job saves a text assessment beside the clip in Drive and updates the map.</p></div>
       </div>
     </section>
   </main>
   <footer class="shell">
-    <span>First Break · Cornwall surf demo</span>
-    <span id="affiliate-disclosure" hidden>We may earn a commission through the Viso.ai link.</span>
+    <span>First Break · Cornwall and California surf demo</span>
     <a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a>
   </footer>
 </body>

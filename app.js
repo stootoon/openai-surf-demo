@@ -1,5 +1,3 @@
-// Enter an approved HTTPS referral URL here when one is available.
-const affiliateUrl = "";
 const tileUrl = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 
 const suitabilityLabels = {
@@ -20,13 +18,6 @@ const analysisDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/London",
 });
 
-if (affiliateUrl.startsWith("https://")) {
-  const link = document.querySelector("#viso-link");
-  link.href = affiliateUrl;
-  link.rel = "sponsored";
-  document.querySelector("#affiliate-disclosure").hidden = false;
-}
-
 function element(tag, content, className) {
   const node = document.createElement(tag);
   node.textContent = content;
@@ -44,10 +35,15 @@ function selectBeach(beach, openPopup = true) {
   }
 
   const date = beach.capturedAt || beach.analysedAt;
-  const time = element("time", analysisDate.format(new Date(date)));
-  time.dateTime = date;
-  const timestamp = element("p", beach.source === "viso" ? "Viso.ai · Webcam capture " : "Mock data · Sample analysis ", "timestamp");
-  timestamp.append(time, " UK time");
+
+  const timestamp = element("p", beach.source === "openai" ? "OpenAI · Clip captured " : "Mock data · Sample analysis ", "timestamp");
+  if (date) {
+    const time = element("time", analysisDate.format(new Date(date)));
+    time.dateTime = date;
+    timestamp.append(time, " UK time");
+  } else {
+    timestamp.textContent = "Awaiting first assessment";
+  }
 
   detail.replaceChildren(
     statusLabel(beach.suitability),
@@ -95,18 +91,26 @@ function renderMap(beaches) {
       title: `${beach.name} · ${suitabilityLabels[beach.suitability]}`,
     }).addTo(map);
     const popup = element("div", "");
-    const live = beach.source === "viso";
+    const live = beach.source === "openai";
     const date = beach.capturedAt || beach.analysedAt;
     popup.append(
       element("strong", beach.name),
-      element("p", `${live ? "Viso.ai" : "Mock recommendation"} · ${beach.recommendation}`),
+      element("p", beach.source === "pending" ? beach.recommendation : `${live ? "OpenAI" : "Mock recommendation"} · ${beach.recommendation}`),
       element("p", beach.explanation),
-      element("small", `${live ? "Webcam capture" : "Sample analysis"} · ${analysisDate.format(new Date(date))} UK time`),
+
     );
+    if (date) popup.append(element("small", `${live ? "Clip captured" : "Sample analysis"} · ${analysisDate.format(new Date(date))} UK time`));
     marker.bindPopup(popup).on("click", () => selectBeach(beach));
     markers.set(beach.id, marker);
   }
-  map.fitBounds(beaches.map((beach) => beach.coordinates), { padding: [42, 42], maxZoom: 11 });
+  const regions = document.querySelector("#region");
+  const centerRegion = () => {
+    const local = beaches.filter((beach) => (beach.region || "Cornwall") === regions.value);
+    map.closePopup();
+    map.fitBounds(local.map((beach) => beach.coordinates), { padding: [42, 42], maxZoom: 11 });
+  };
+  regions.addEventListener("change", centerRegion);
+  centerRegion();
 }
 
 async function loadRecommendations() {
@@ -115,11 +119,21 @@ async function loadRecommendations() {
   const { beaches } = await response.json();
   if (!beaches.length) throw new Error("No beach recommendations available");
 
-  const liveCount = beaches.filter((beach) => beach.source === "viso").length;
-  if (liveCount) {
-    document.querySelector("#data-status").textContent = liveCount === beaches.length
-      ? "Latest webcam analyses" : "Webcam analyses and mock data";
+  const regions = document.querySelector("#region");
+  for (const region of new Set(beaches.map((beach) => beach.region || "Cornwall"))) {
+    regions.append(new Option(region, region));
   }
+  regions.addEventListener("change", () => {
+    const visible = beaches.filter((beach) => (beach.region || "Cornwall") === regions.value);
+    for (const beach of beaches) buttons.get(beach.id).parentElement.hidden = !visible.includes(beach);
+    const sources = new Set(visible.map((beach) => beach.source || "mock"));
+    const labels = [];
+    if (sources.has("openai")) labels.push("OpenAI clip analyses");
+    if (sources.has("mock")) labels.push("Mock data");
+    if (sources.has("pending")) labels.push("Awaiting clips");
+    document.querySelector("#data-status").textContent = labels.join(" · ");
+    selectBeach(visible[0], false);
+  });
 
   for (const beach of beaches) {
     const button = element("button", beach.name);
@@ -138,7 +152,7 @@ async function loadRecommendations() {
     document.querySelector("#legend").append(item);
   }
   renderMap(beaches);
-  selectBeach(beaches[0], false);
+  regions.dispatchEvent(new Event("change"));
 }
 
 loadRecommendations().catch((error) => {

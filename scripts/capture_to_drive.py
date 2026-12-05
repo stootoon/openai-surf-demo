@@ -15,19 +15,44 @@ from uuid import uuid4
 
 DRIVE = "https://www.googleapis.com/drive/v3/files"
 MAX_CLIP_BYTES = 5_000_000
+CAMERAS = {
+    "la-jolla-shores": "https://s156.ipcamlive.com/streams/9czvbfkwu158t2bqh/stream.m3u8",
+    "ano-nuevo": "https://video.parks.ca.gov/AnoNuevo/AnoMainLand.stream/playlist.m3u8",
+}
 
 
-def request_json(url, *, token=None, body=None, content_type=None):
+def request(url, *, token=None, body=None, content_type=None, method=None, limit=None):
     headers = {"Accept": "application/json"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     if content_type:
         headers["Content-Type"] = content_type
     try:
-        with urlopen(Request(url, data=body, headers=headers), timeout=45) as response:
-            return json.load(response)
+        with urlopen(Request(url, data=body, headers=headers, method=method), timeout=120) as response:
+            data = response.read() if limit is None else response.read(limit + 1)
+            if limit is not None and len(data) > limit:
+                raise SystemExit("Response exceeds the allowed download size")
+            return data
     except HTTPError as error:
-        raise SystemExit(f"Request to {urlsplit(url).hostname} failed with HTTP {error.code}") from None
+        host = urlsplit(url).hostname
+        message = f"Request to {host} failed with HTTP {error.code}"
+        with error:
+            if host == "api.openai.com":
+                try:
+                    details = json.loads(error.read(8192))["error"]
+                    code = details.get("code") or details.get("type")
+                except (ValueError, TypeError, KeyError, AttributeError, OSError):
+                    code = None
+                if isinstance(code, str) and re.fullmatch(r"[a-z][a-z0-9_]{0,79}", code):
+                    message += f" ({code})"
+                retry_after = error.headers.get("Retry-After", "")
+                if error.code == 429 and re.fullmatch(r"[0-9]{1,8}", retry_after):
+                    message += f". Retry after {retry_after} seconds."
+        raise SystemExit(message) from None
+
+
+def request_json(url, **kwargs):
+    return json.loads(request(url, **kwargs))
 
 
 def fistral_stream():
@@ -59,9 +84,10 @@ def fistral_stream():
 
 
 def capture(feed, clip):
+    hls_options = ["-live_start_index", "0"] if urlsplit(feed).path.endswith(".m3u8") else []
     subprocess.run([
         "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
-        "-i", feed, "-map", "0:v:0", "-an", "-t", "5",
+        *hls_options, "-i", feed, "-map", "0:v:0", "-an", "-t", "5",
         "-vf", "scale=-2:'min(540,ih)'", "-c:v", "libx264", "-pix_fmt", "yuv420p",
         "-maxrate", "3M", "-bufsize", "3M", "-movflags", "+faststart", str(clip),
     ], check=True, timeout=55, stderr=subprocess.DEVNULL)
@@ -96,19 +122,23 @@ def already_uploaded(token, slot):
     return bool(request_json(f"{DRIVE}?{query}", token=token)["files"])
 
 
+def upload_file(data, metadata, mime_type, token):
+    boundary = uuid4().hex
+    body = (
+        f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
+        f"{json.dumps(metadata)}\r\n--{boundary}\r\nContent-Type: {mime_type}\r\n\r\n"
+    ).encode() + data + f"\r\n--{boundary}--\r\n".encode()
+    return request_json(
+        "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",
+        token=token, body=body, content_type=f"multipart/related; boundary={boundary}",
+    )
+
+
 def upload_clip(clip, folder, token, slot):
     metadata = {"name": clip.name, "parents": [folder]}
     if slot:
         metadata["appProperties"] = {"captureSlot": slot}
-    boundary = uuid4().hex
-    body = (
-        f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
-        f"{json.dumps(metadata)}\r\n--{boundary}\r\nContent-Type: video/mp4\r\n\r\n"
-    ).encode() + clip.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
-    request_json(
-        "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",
-        token=token, body=body, content_type=f"multipart/related; boundary={boundary}",
-    )
+    upload_file(clip.read_bytes(), metadata, "video/mp4", token)
     print(f"Uploaded {clip.name} to Drive.")
 
 
@@ -147,7 +177,7 @@ def main():
         print("Skipping a delayed run outside its scheduled UTC hour.")
         return
 
-    feed = os.getenv("CAMERA_URL")
+    feed = os.getenv("CAMERA_URL") or CAMERAS.get(args.beach)
     if not feed and args.beach == "fistral":
         feed = fistral_stream()
     if not feed:
@@ -158,9 +188,9 @@ def main():
 
     slot = f"{args.beach}_{now:%Y%m%dT%H}" if schedule else None
     if not args.output_dir:
-        folder = os.getenv("DRIVE_FOLDER_ID", "")
+        folder = os.getenv("DRIVE_INCOMING_FOLDER_ID", "")
         if not re.fullmatch(r"[A-Za-z0-9_-]+", folder):
-            parser.error("set DRIVE_FOLDER_ID to the folder ID")
+            parser.error("set DRIVE_INCOMING_FOLDER_ID to the folder ID")
         required = ("DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN")
         missing = [name for name in required if not os.getenv(name)]
         if missing:

@@ -3,7 +3,10 @@
     {
       "id": "gwithian",
       "name": "Gwithian",
-      "coordinates": [50.2221, -5.3976],
+      "coordinates": [
+        50.2221,
+        -5.3976
+      ],
       "suitability": "favourable",
       "recommendation": "Gentle whitewater for practice",
       "explanation": "In this sample, small waves break in fairly even lines and leave a broad stretch of whitewater. That wave pattern could suit a beginner practising straight-line rides.",
@@ -12,7 +15,10 @@
     {
       "id": "perranporth",
       "name": "Perranporth",
-      "coordinates": [50.3491, -5.1557],
+      "coordinates": [
+        50.3491,
+        -5.1557
+      ],
       "suitability": "mixed",
       "recommendation": "Wait for a more settled spell",
       "explanation": "The sample shows a mix of small and larger breakers, with choppy water between sets. That would make picking a predictable practice wave harder.",
@@ -21,11 +27,73 @@
     {
       "id": "fistral",
       "name": "Fistral",
-      "coordinates": [50.4186, -5.1004],
+      "coordinates": [
+        50.4186,
+        -5.1004
+      ],
       "suitability": "unfavourable",
       "recommendation": "Look for gentler waves elsewhere",
       "explanation": "This sample shows steep waves breaking quickly across much of the visible beach. The pattern would offer fewer opportunities for gentle whitewater practice.",
       "analysedAt": "2026-12-02T10:16:00Z"
+    },
+    {
+      "id": "la-jolla-shores",
+      "name": "La Jolla Shores",
+      "region": "California",
+      "coordinates": [
+        32.847,
+        -117.273
+      ],
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "Small, scattered breakers are visible offshore with light whitewater lines and generally mild chop; the inside looks mostly smooth, making it better for beginner whitewater practice than for more experienced surf.",
+      "source": "openai",
+      "capturedAt": "2026-12-05T17:34:18+00:00",
+      "analysedAt": "2026-12-05T17:45:45.707662+00:00",
+      "skillLevels": {
+        "beginner": "favourable",
+        "intermediate": "mixed",
+        "advanced": "unfavourable"
+      }
+    },
+    {
+      "id": "ano-nuevo",
+      "name": "Año Nuevo",
+      "region": "California",
+      "coordinates": [
+        37.108,
+        -122.337
+      ],
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "An assessment will appear when the first clip is processed.",
+      "source": "pending"
+    },
+    {
+      "id": "cowells",
+      "name": "Cowells Beach",
+      "region": "California",
+      "coordinates": [
+        36.962,
+        -122.026
+      ],
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "An assessment will appear when the first clip is processed.",
+      "source": "pending"
+    },
+    {
+      "id": "santa-cruz-main",
+      "name": "Santa Cruz Main Beach",
+      "region": "California",
+      "coordinates": [
+        36.963,
+        -122.018
+      ],
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "An assessment will appear when the first clip is processed.",
+      "source": "pending"
     }
   ]
 }
