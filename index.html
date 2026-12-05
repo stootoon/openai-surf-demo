@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An experimental computer vision demo for beginner surfers in Cornwall.">
+  <title>First Break — Cornwall surf demo</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="./">First Break</a>
+      <a id="viso-link" class="viso" href="https://viso.ai/">Powered by <strong>Viso.ai</strong></a>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="title">
+      <p class="eyebrow">CORNWALL SURF DEMO</p>
+      <h1 id="title">Find your first wave.</h1>
+      <p>Explore how computer vision could help beginners spot gentler surf along the Cornish coast.</p>
+    </section>
+    <section aria-labelledby="conditions">
+      <div class="section-heading">
+        <h2 id="conditions">Explore the coast</h2>
+        <span id="data-status" class="mock">Mock data · No live analysis</span>
+      </div>
+      <div class="dashboard">
+        <div class="map-panel">
+          <div id="map" role="region" aria-label="Interactive map of Cornwall surf conditions"></div>
+          <p id="map-status" hidden></p>
+          <ul id="legend" class="legend" aria-label="Surf suitability legend"></ul>
+        </div>
+        <div class="beach-panel">
+          <ul id="beaches" class="beaches" aria-label="Select a beach"></ul>
+          <article id="detail" aria-live="polite" aria-atomic="true">
+            <p>Loading recommendations…</p>
+          </article>
+        </div>
+      </div>
+      <p class="safety"><strong>Experimental recommendations.</strong> Surf suitability ratings are not safety assessments. Follow local lifeguard advice and beach flags.</p>
+    </section>
+    <section class="how" aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <p>The demo shows what the proposed webcam-to-map workflow could produce. Each beach shows whether its recommendation comes from webcam analysis or mock data.</p>
+      <div class="steps">
+        <div><h3>Capture a snapshot</h3><p>A scheduled job will capture imagery from beach webcams with permission.</p></div>
+        <div><h3>Read the waves</h3><p>Viso.ai will look for visible cues such as how consistently waves break and whether the water appears choppy.</p></div>
+        <div><h3>Refresh the map</h3><p>The job will write the latest recommendation, explanation and analysis time to a JSON file.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">
+    <span>First Break · Cornwall surf demo</span>
+    <span id="affiliate-disclosure" hidden>We may earn a commission through the Viso.ai link.</span>
+    <a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a>
+  </footer>
+</body>
+</html>

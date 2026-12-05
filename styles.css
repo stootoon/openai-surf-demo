@@ -1,0 +1,96 @@
+:root {
+  color-scheme: light;
+  --navy: #113844;
+  --ink: #183844;
+  --muted: #506873;
+  --paper: #f4f8f7;
+  --line: #d6e4e3;
+  --teal: #007867;
+  font-family: system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+button { font: inherit; }
+:focus-visible { outline: 3px solid #007867; outline-offset: 3px; }
+.shell { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+.site-header { background: var(--navy); color: #fff; }
+.header-inner {
+  min-height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand { font-family: Georgia, serif; font-size: 1.5rem; font-weight: bold; }
+.brand, .viso { text-decoration: none; }
+.viso { padding: 7px 13px; border: 1px solid #82a8ab; border-radius: 8px; font-size: .875rem; }
+.viso:hover { background: #25505b; }
+.site-header :focus-visible { outline-color: #fff; }
+.intro { padding-block: clamp(32px, 6vw, 72px) 32px; }
+.eyebrow { color: var(--teal); font-weight: 750; font-size: .875rem; letter-spacing: .13em; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-family: Georgia, serif; }
+h1 { font-size: clamp(2.75rem, 7vw, 5.6rem); line-height: 1; letter-spacing: -.055em; margin-bottom: 16px; }
+.intro > p:last-child { max-width: 560px; font-size: 1.125rem; color: var(--muted); margin-bottom: 0; }
+h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.15; margin-bottom: 12px; }
+.section-heading { display: flex; align-items: center; gap: 10px 20px; flex-wrap: wrap; margin-bottom: 14px; }
+.section-heading h2 { margin: 0; }
+.mock { font-size: .875rem; background: #f7edd3; color: #634507; border-radius: 6px; padding: 4px 10px; font-weight: 650; }
+.dashboard { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr); gap: 16px; }
+.map-panel, .beach-panel { background: #fff; border: 1px solid var(--line); border-radius: 16px; min-width: 0; }
+.map-panel { overflow: hidden; display: flex; flex-direction: column; }
+#map { flex: 1; min-height: 380px; background: #d5e9ec; }
+#map-status { padding: 12px 16px; margin: 0; }
+.legend, .beaches { list-style: none; margin: 0; padding: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 12px 16px; }
+.beach-panel { padding: 16px; }
+.beaches { display: grid; gap: 6px; }
+.beach-button {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 700;
+  padding: 9px 11px;
+}
+.beach-button:hover, .beach-button[aria-pressed="true"] { border-color: #669f96; background: #e8f4f0; }
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: .875rem; font-weight: 650; }
+.favourable { --status-color: #007867; }
+.mixed { --status-color: #a26300; }
+.unfavourable { --status-color: #b2394d; }
+.status::before { content: ""; background: var(--status-color); border-radius: 50%; width: 9px; height: 9px; flex: none; }
+.beach-marker { background: var(--status-color); border: 3px solid white; border-radius: 50%; box-shadow: 0 2px 7px #18384480; }
+.beach-marker::after { content: ""; position: absolute; inset: 9px; border: 2px solid white; border-radius: 50%; }
+#detail { margin-top: 17px; border-top: 1px solid var(--line); padding: 17px 3px 0; }
+#detail h3 { font-family: Georgia, serif; font-size: 1.9rem; margin: 4px 0 6px; line-height: 1.15; }
+#detail p { margin-bottom: 10px; }
+.recommendation { font-weight: 750; }
+.timestamp { color: var(--muted); font-size: .875rem; }
+.safety { margin: 14px 0 0; padding: 12px 16px; border-left: 3px solid var(--teal); background: #e8f2f0; }
+.how { margin-block: 42px; }
+.how > p, .steps p { color: var(--muted); }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.steps > div { border-top: 1px solid var(--line); padding-top: 14px; }
+.steps h3 { margin-bottom: 4px; font-size: 1.05rem; }
+.steps p { margin: 0; }
+footer { border-top: 1px solid var(--line); padding-block: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; color: var(--muted); font-size: .875rem; }
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 32px); }
+  .dashboard, .steps { grid-template-columns: 1fr; }
+  #map { min-height: 300px; }
+  .how { margin-block: 30px; }
+}
+
+.insufficient_evidence { --status-color: #566975; }

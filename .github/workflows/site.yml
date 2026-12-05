@@ -1,0 +1,63 @@
+name: Publish First Break
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  repository_dispatch:
+    types: [viso_result]
+
+permissions: {}
+
+jobs:
+  update:
+    if: github.event_name == 'repository_dispatch'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+      - name: Apply result to the latest default branch
+        env:
+          BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          for attempt in 1 2 3 4; do
+            git fetch origin "refs/heads/$BRANCH"
+            git switch --detach FETCH_HEAD
+            python3 scripts/apply_viso_result.py "$GITHUB_EVENT_PATH"
+            if git diff --quiet -- recommendations.json; then exit 0; fi
+            git add recommendations.json
+            git commit -m 'Update surf recommendation from Viso'
+            if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
+          done
+          exit 1
+
+  deploy:
+    needs: update
+    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: first-break-pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - name: Collect public site files
+        run: |
+          mkdir _site
+          cp index.html styles.css app.js recommendations.json _site/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
