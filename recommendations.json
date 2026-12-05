@@ -101,16 +101,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Small, scattered whitewater lines are visible close to shore with otherwise mostly calm water and light chop; no strong, organized breakers are apparent.",
+      "explanation": "The surf zone looks very small and mostly smooth, with a thin line of light whitewater near the shore and little visible chop or breaking surf.",
       "source": "openai",
-      "capturedAt": "2026-12-05T18:28:06+00:00",
-      "analysedAt": "2026-12-05T18:28:22.257024+00:00",
+      "capturedAt": "2026-12-05T18:32:20+00:00",
+      "analysedAt": "2026-12-05T18:32:28.603535+00:00",
       "skillLevels": {
         "beginner": "favourable",
-        "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "intermediate": "favourable",
+        "advanced": "favourable"
       },
-      "frame": "frames/santa-cruz-main_20261205T182806Z.jpg"
+      "frame": "frames/santa-cruz-main_20261205T183220Z.jpg"
     }
   ]
 }
