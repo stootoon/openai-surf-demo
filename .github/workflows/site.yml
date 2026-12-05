@@ -16,7 +16,7 @@ on:
           - process
           - capture-and-process
       beach:
-        description: Beach ID for capture (optional, defaults to BEACH_ID)
+        description: Beach ID for a single capture (blank runs CAPTURE_BEACHES)
         type: string
 
 permissions: {}
@@ -43,19 +43,38 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends ffmpeg
-      - name: Capture and upload one clip
+      - name: Capture and upload configured beaches
         id: capture
         if: github.event_name == 'schedule' || inputs.action == 'capture-and-process'
         continue-on-error: true
         env:
-          BEACH_ID: ${{ inputs.beach || vars.BEACH_ID }}
+          REQUESTED_BEACH: ${{ inputs.beach }}
+          DEFAULT_BEACH: ${{ vars.BEACH_ID }}
+          CAPTURE_BEACHES: ${{ vars.CAPTURE_BEACHES }}
           CAMERA_URL: ${{ secrets.CAMERA_URL }}
           DRIVE_INCOMING_FOLDER_ID: ${{ vars.DRIVE_INCOMING_FOLDER_ID }}
           DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
           DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
           DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
           CAPTURE_SCHEDULE: ${{ github.event.schedule }}
-        run: python3 scripts/capture_to_drive.py --upload
+        run: |
+          read -ra beaches <<< "${REQUESTED_BEACH:-${CAPTURE_BEACHES:-$DEFAULT_BEACH}}"
+          if (( ${#beaches[@]} == 0 || ${#beaches[@]} > 4 )); then
+            echo "Set one to four beach IDs in CAPTURE_BEACHES."
+            exit 1
+          fi
+          failed=0
+          for beach in "${beaches[@]}"; do
+            camera_url=
+            if [[ "$beach" == "$DEFAULT_BEACH" || -n "$REQUESTED_BEACH" ]]; then
+              camera_url="$CAMERA_URL"
+            fi
+            if ! CAMERA_URL="$camera_url" python3 scripts/capture_to_drive.py --beach "$beach" --upload; then
+              echo "Capture failed for $beach."
+              failed=1
+            fi
+          done
+          exit "$failed"
       - name: Assess queued clips and save text files
         id: assess
         continue-on-error: true
@@ -67,7 +86,7 @@ jobs:
           DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
-        run: python3 scripts/process_drive.py --prepare
+        run: python3 scripts/process_drive.py --prepare --limit 4
       - name: Persist recommendations before moving clips
         id: persist
         env:
@@ -88,7 +107,7 @@ jobs:
           DRIVE_CLIENT_ID: ${{ secrets.DRIVE_CLIENT_ID }}
           DRIVE_CLIENT_SECRET: ${{ secrets.DRIVE_CLIENT_SECRET }}
           DRIVE_REFRESH_TOKEN: ${{ secrets.DRIVE_REFRESH_TOKEN }}
-        run: python3 scripts/process_drive.py --finalize
+        run: python3 scripts/process_drive.py --finalize --limit 4
       - name: Report capture or assessment failures
         if: steps.capture.outcome == 'failure' || steps.assess.outcome == 'failure'
         run: exit 1

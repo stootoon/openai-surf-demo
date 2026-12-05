@@ -32,7 +32,8 @@ The December slots at 17:13, 20:13 and 23:13 UK time correspond to 09:13, 12:13 
 | --- | --- | --- |
 | `la-jolla-shores` | [La Jolla Beach & Tennis Club south camera](https://www.ljbtc.com/beach-cam/) | Direct live HLS. Use this first for a shore-facing demo. |
 | `ano-nuevo` | [California State Parks mainland camera](https://www.parks.ca.gov/?page_Id=31947) | Direct live HLS. The camera focuses on the elephant seal colony, so the surf view can be limited. |
-| `cowells`, `santa-cruz-main` | [USGS Santa Cruz CoastCams](https://www.usgs.gov/centers/pcmsc/science/using-video-imagery-study-coastal-change-santa-cruz-beaches) | Public imagery. These map entries can accept clips, but need a configured, verified video source to capture automatically. |
+| `santa-cruz-main` | [WebCOOS Santa Cruz Wharf camera](https://webcoos.org/cameras/santacruzwharf) | Direct live HLS looking toward Main Beach and the Boardwalk. |
+| `cowells` | [USGS Santa Cruz CoastCams](https://www.usgs.gov/centers/pcmsc/science/using-video-imagery-study-coastal-change-santa-cruz-beaches) | Public imagery. Clip capture needs a working video feed. |
 | `fistral` | [Seaspray Cafe via Aspects Holidays](https://www.aspects-holidays.co.uk/webcams/newquay) | Uses the public webcam player. Retained for a like-for-like Cornwall comparison in daylight. |
 
 For another camera, set `CAMERA_URL` to a direct HTTPS video URL for the selected beach. This also overrides a built-in feed.
@@ -45,7 +46,8 @@ Push to your OpenAI demo repository and select **GitHub Actions** under **Settin
 | --- | --- | --- |
 | Variable | `DRIVE_INCOMING_FOLDER_ID` | ID of `openai-surf-demo` |
 | Variable | `DRIVE_PROCESSED_FOLDER_ID` | ID of `openai-surf-proc` |
-| Variable | `BEACH_ID` | Default capture beach, e.g. `la-jolla-shores` |
+| Variable | `BEACH_ID` | Default capture beach and the beach to which a scheduled `CAMERA_URL` override applies |
+| Variable | `CAPTURE_BEACHES` | Up to four space-separated IDs for each scheduled slot, e.g. `la-jolla-shores ano-nuevo santa-cruz-main` |
 | Secret | `DRIVE_CLIENT_ID` | Google OAuth client ID |
 | Secret | `DRIVE_CLIENT_SECRET` | Google OAuth client secret |
 | Secret | `DRIVE_REFRESH_TOKEN` | Offline refresh token with access to both folders and their clips |
@@ -56,7 +58,7 @@ Push to your OpenAI demo repository and select **GitHub Actions** under **Settin
 
 Enable the Google Drive API for the OAuth client. With `drive.file`, grant the app access to both folders and upload clips using the same OAuth app so they are visible to the processor. Files dropped in via other clients also need to be accessible to the OAuth app. [Google Drive scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth)
 
-Under **Actions → Publish First Break**, choose **deploy** to publish the site, **process** to assess clips already in Drive, or **capture-and-process** to capture a fresh clip first. Actions saves each text assessment to Drive, commits the latest site data, and then moves the clip. A retry can reuse an existing assessment linked to the source file ID. Older clips get text assessments without replacing newer map data. Only the static site and the latest public assessment data are included in the Pages artifact.
+Under **Actions → Publish First Break**, choose **deploy** to publish the site, **process** to assess clips already in Drive, or **capture-and-process** to capture fresh clips first. Enter a beach ID to run a single camera, or leave it blank to run the configured list. Actions saves each text assessment to Drive, commits the latest site data, and then moves the clip. A retry can reuse an existing assessment linked to the source file ID. Older clips get text assessments without replacing newer map data. Only the static site and the latest public assessment data are included in the Pages artifact.
 
 ## Compare cost and setup
 

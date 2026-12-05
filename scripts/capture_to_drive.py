@@ -17,6 +17,7 @@ DRIVE = "https://www.googleapis.com/drive/v3/files"
 MAX_CLIP_BYTES = 5_000_000
 CAMERAS = {
     "la-jolla-shores": "https://s59.ipcamlive.com/streams/3btnkcdpny9o7xkyw/stream.m3u8",
+    "santa-cruz-main": "https://stage-ams.srv.axds.co/stream/adaptive/cencoos/santacruzwharf/hls.m3u8",
     "ano-nuevo": "https://video.parks.ca.gov/AnoNuevo/AnoMainLand.stream/playlist.m3u8",
 }
 
@@ -84,7 +85,8 @@ def fistral_stream():
 
 
 def capture(feed, clip):
-    hls_options = ["-live_start_index", "0"] if urlsplit(feed).path.endswith(".m3u8") else []
+    host = urlsplit(feed).hostname or ""
+    hls_options = ["-live_start_index", "0"] if host.endswith(".ipcamlive.com") else []
     subprocess.run([
         "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
         *hls_options, "-i", feed, "-map", "0:v:0", "-an", "-t", "5",
