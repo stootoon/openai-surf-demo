@@ -54,7 +54,8 @@
         "beginner": "favourable",
         "intermediate": "mixed",
         "advanced": "unfavourable"
-      }
+      },
+      "frame": "frames/la-jolla-shores_20261205T182759Z.jpg"
     },
     {
       "id": "ano-nuevo",
@@ -74,7 +75,8 @@
         "beginner": "insufficient_evidence",
         "intermediate": "insufficient_evidence",
         "advanced": "insufficient_evidence"
-      }
+      },
+      "frame": "frames/ano-nuevo_20261205T182802Z.jpg"
     },
     {
       "id": "cowells",
@@ -107,7 +109,8 @@
         "beginner": "favourable",
         "intermediate": "mixed",
         "advanced": "unfavourable"
-      }
+      },
+      "frame": "frames/santa-cruz-main_20261205T182806Z.jpg"
     }
   ]
 }

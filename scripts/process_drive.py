@@ -33,26 +33,35 @@ PROMPT = (
 )
 
 
-def frames(clip, workspace):
+def clip_duration(clip):
     duration = float(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", str(clip),
     ], text=True, timeout=10))
     if not 1 <= duration <= 60:
         raise ValueError("Expected a clip between 1 and 60 seconds")
+    return duration
+
+
+def extract_frame(clip, image, offset):
+    image.unlink(missing_ok=True)
+    subprocess.run([
+        "ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", f"{offset:.3f}",
+        "-i", str(clip), "-map", "0:v:0", "-frames:v", "1",
+        "-vf", "scale='min(768,iw)':-2", str(image),
+    ], check=True, timeout=15)
+    return image.read_bytes()
+
+
+def frames(clip, workspace):
+    duration = clip_duration(clip)
     content = [{"type": "input_text", "text": PROMPT}]
-    image = workspace / "frame.jpg"
     for fraction in (0.1, 0.3, 0.5, 0.7, 0.9):
         offset = duration * fraction
-        subprocess.run([
-            "ffmpeg", "-v", "error", "-nostdin", "-y", "-ss", f"{offset:.3f}",
-            "-i", str(clip), "-map", "0:v:0", "-frames:v", "1",
-            "-vf", "scale='min(768,iw)':-2", str(image),
-        ], check=True, timeout=15)
+        image = workspace / ("report.jpg" if fraction == 0.5 else "sample.jpg")
+        jpeg = base64.b64encode(extract_frame(clip, image, offset)).decode("ascii")
         content.append({"type": "input_text", "text": f"Frame at {offset:.2f} seconds"})
-        jpeg = base64.b64encode(image.read_bytes()).decode("ascii")
         content.append({"type": "input_image", "detail": "high", "image_url": "data:image/jpeg;base64," + jpeg})
-        image.unlink()
     return content
 
 
@@ -122,21 +131,35 @@ def validate_assessment(result):
     return ratings, summary
 
 
-def save_result(data, beach, captured_at, result):
+def save_result(data, beach, captured_at, result, frame_name, jpeg):
     ratings, summary = validate_assessment(result)
-    if beach.get("capturedAt") and captured_at <= datetime.fromisoformat(beach["capturedAt"]):
-        return
+    if beach.get("capturedAt"):
+        previous_time = datetime.fromisoformat(beach["capturedAt"])
+        if captured_at < previous_time or (captured_at == previous_time and beach.get("frame")):
+            return
+    frame_relative = f"frames/{frame_name}"
+    frame_path = DATA.parent / frame_relative
+    frame_path.parent.mkdir(exist_ok=True)
+    staged_frame = frame_path.with_suffix(".tmp")
+    staged_frame.write_bytes(jpeg)
+    staged_frame.replace(frame_path)
+    previous_frame = beach.get("frame")
     beginner = ratings["beginner"]
     updated = dict(
         beach, source="openai", capturedAt=captured_at.isoformat(), analysedAt=result["analysedAt"],
         suitability=beginner, recommendation=STATUSES[beginner], explanation=summary,
-        skillLevels=ratings,
+        skillLevels=ratings, frame=frame_relative,
     )
     temporary = DATA.with_suffix(".tmp")
     next_data = dict(data, beaches=[updated if item is beach else item for item in data["beaches"]])
     temporary.write_text(json.dumps(next_data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     temporary.replace(DATA)
     beach.update(updated)
+    if previous_frame and previous_frame != frame_relative:
+        old_name = previous_frame.removeprefix("frames/").removesuffix(".jpg")
+        old_clip = FILENAME.fullmatch(old_name + ".mp4")
+        if old_clip and old_clip[1] == beach["id"]:
+            (DATA.parent / "frames" / (old_name + ".jpg")).unlink(missing_ok=True)
 
 
 def capture_time(match):
@@ -146,15 +169,15 @@ def capture_time(match):
     return captured_at
 
 
-def assessment_record(clip, captured_at):
+def assessment_record(clip, captured_at, workspace):
     if clip.stat().st_size > MAX_CLIP_BYTES:
         raise ValueError("Clip exceeds 5 MB")
-    with TemporaryDirectory() as directory:
-        result = assess(clip, Path(directory))
+    result = assess(clip, workspace)
     validate_assessment(result)
     print(f"{clip.name}: {result['model']}, {result['inputTokens']} input tokens "
           f"({result['cachedInputTokens']} cached), {result['outputTokens']} output tokens.")
-    return {"clip": clip.name, "capturedAt": captured_at.isoformat(), **result}
+    return {"clip": clip.name, "frame": clip.with_suffix(".jpg").name,
+            "capturedAt": captured_at.isoformat(), **result}
 
 
 def assessment_text(result):
@@ -176,17 +199,24 @@ def process_synced(incoming, processed, limit):
             sidecar = destination.with_suffix(".txt")
             if destination.exists():
                 raise ValueError("A clip with this filename is already archived")
-            if sidecar.exists():
-                result = json.loads(sidecar.read_text(encoding="utf-8"))
-            else:
-                result = assessment_record(clip, captured_at)
-                with TemporaryDirectory(dir=processed, prefix=".first-break-") as directory:
-                    staged = Path(directory) / "assessment.txt"
+            frame_file = destination.with_suffix(".jpg")
+            with TemporaryDirectory(dir=processed, prefix=".first-break-") as directory:
+                workspace = Path(directory)
+                report = workspace / "report.jpg"
+                if sidecar.exists():
+                    result = json.loads(sidecar.read_text(encoding="utf-8"))
+                else:
+                    result = assessment_record(clip, captured_at, workspace)
+                    staged = workspace / "assessment.txt"
                     staged.write_text(assessment_text(result), encoding="utf-8")
                     staged.replace(sidecar)
-            save_result(data, beaches[match[1]], captured_at, result)
+                if not frame_file.exists():
+                    if not report.exists():
+                        extract_frame(clip, report, clip_duration(clip) * 0.5)
+                    report.replace(frame_file)
+                save_result(data, beaches[match[1]], captured_at, result, frame_file.name, frame_file.read_bytes())
             clip.rename(destination)
-            print(f"Archived {clip.name} with its assessment.")
+            print(f"Archived {clip.name} with its assessment and frame.")
         except (ValueError, KeyError, OSError, subprocess.SubprocessError, SystemExit) as error:
             print(f"Could not process {clip.name}: {error}")
             failures += 1
@@ -216,39 +246,59 @@ def process(token, incoming, processed, limit, phase):
                 token, f"'{processed}' in parents and appProperties has "
                 f"{{ key='sourceClipId' and value='{clip_id}' }}", 1,
             )
+            images = list_files(
+                token, f"'{processed}' in parents and appProperties has "
+                f"{{ key='sourceFrameClipId' and value='{clip_id}' }}", 1,
+            )
             if phase == "finalize":
-                if not sidecars or not beach.get("capturedAt"):
+                if not sidecars or not images or not beach.get("capturedAt"):
                     continue
                 if captured_at > datetime.fromisoformat(beach["capturedAt"]):
                     continue
             handled += 1
             if phase != "finalize":
-                if sidecars:
-                    result = json.loads(request(
-                        f"{DRIVE}/{sidecars[0]['id']}?alt=media", token=token, limit=65536,
-                    ))
-                else:
-                    with TemporaryDirectory() as directory:
-                        clip = Path(directory) / item["name"]
+                frame_name = Path(item["name"]).with_suffix(".jpg").name
+                with TemporaryDirectory() as directory:
+                    workspace = Path(directory)
+                    clip = workspace / item["name"]
+                    if not sidecars or not images:
                         clip.write_bytes(request(
                             f"{DRIVE}/{clip_id}?alt=media", token=token, limit=MAX_CLIP_BYTES,
                         ))
-                        result = assessment_record(clip, captured_at)
-                    # Save the assessment before changing the site or moving the source clip.
-                    upload_file(
-                        assessment_text(result).encode(),
-                        {"name": f"{Path(item['name']).stem}.txt", "parents": [processed],
-                         "appProperties": {"sourceClipId": clip_id}},
-                        "text/plain", token,
-                    )
-                save_result(data, beach, captured_at, result)
+                    if sidecars:
+                        result = json.loads(request(
+                            f"{DRIVE}/{sidecars[0]['id']}?alt=media", token=token, limit=65536,
+                        ))
+                    else:
+                        result = assessment_record(clip, captured_at, workspace)
+                        upload_file(
+                            assessment_text(result).encode(),
+                            {"name": clip.with_suffix(".txt").name, "parents": [processed],
+                             "appProperties": {"sourceClipId": clip_id}},
+                            "text/plain", token,
+                        )
+                    if images:
+                        jpeg = request(
+                            f"{DRIVE}/{images[0]['id']}?alt=media", token=token, limit=MAX_CLIP_BYTES,
+                        )
+                    else:
+                        report = workspace / "report.jpg"
+                        jpeg = report.read_bytes() if report.exists() else extract_frame(
+                            clip, report, clip_duration(clip) * 0.5,
+                        )
+                        upload_file(
+                            jpeg, {"name": frame_name, "parents": [processed],
+                                   "appProperties": {"sourceFrameClipId": clip_id}},
+                            "image/jpeg", token,
+                        )
+                save_result(data, beach, captured_at, result, frame_name, jpeg)
             if phase != "prepare":
                 params = urlencode({"addParents": processed, "removeParents": incoming, "fields": "id"})
                 request_json(
                     f"{DRIVE}/{clip_id}?{params}", token=token, body=b"{}",
                     content_type="application/json", method="PATCH",
                 )
-                print(f"Archived {item['name']} with its assessment.")
+                print(f"Archived {item['name']} with its assessment and frame.")
         except (ValueError, KeyError, OSError, subprocess.SubprocessError, SystemExit) as error:
             print(f"Could not process {item['name']}: {error}")
             failures += 1

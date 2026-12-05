@@ -52,6 +52,15 @@ function selectBeach(beach, openPopup = true) {
     element("p", beach.explanation),
     timestamp,
   );
+  if (beach.frame) {
+    const image = document.createElement("img");
+    image.className = "capture-frame";
+    image.src = beach.frame;
+    image.alt = `Webcam frame from the assessed clip at ${beach.name}`;
+    image.decoding = "async";
+    image.addEventListener("error", () => image.remove());
+    detail.querySelector("h3").after(image);
+  }
   const otherRatings = ["intermediate", "advanced"]
     .filter((skill) => beach.skillLevels?.[skill])
     .map((skill) => `${skill[0].toUpperCase() + skill.slice(1)}: ${suitabilityLabels[beach.skillLevels[skill]]}`);

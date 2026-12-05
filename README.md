@@ -1,6 +1,6 @@
 # First Break with OpenAI
 
-A GitHub Pages surf demo for Cornwall and California. The map shows the latest assessment for each beach and labels mock data and beaches awaiting a clip. Beginner suitability determines the marker colour. The details show ratings for all three skill levels when available. These experimental ratings describe visible surf conditions and are not safety assessments.
+A GitHub Pages surf demo for Cornwall and California. The map shows the latest assessment for each beach and labels mock data and beaches awaiting a clip. Beginner suitability determines the marker colour. The details show ratings for all three skill levels and a frame from the assessed clip when available. These experimental ratings describe visible surf conditions and are not safety assessments.
 
 ## Try one clip locally
 
@@ -22,7 +22,7 @@ python3 scripts/process_drive.py --incoming-dir "$SURF_INCOMING" --processed-dir
 python3 -m http.server 8000
 ```
 
-Open [the local demo](http://localhost:8000). If there is already a clip waiting in the incoming folder, start with the processor. It accepts MP4s named `BEACH-ID_YYYYMMDDTHHMMSSZ.mp4` using the actual UTC capture time. The processor writes a same-stem `.txt` containing a readable JSON assessment, updates the map data, then moves the original MP4 alongside its assessment. The default is up to three clips per run. Use `--limit 1` for a single paid trial. Run one processor at a time and use either desktop sync or the API workflow for a given folder pair.
+Open [the local demo](http://localhost:8000). If there is already a clip waiting in the incoming folder, start with the processor. It accepts MP4s named `BEACH-ID_YYYYMMDDTHHMMSSZ.mp4` using the actual UTC capture time. The processor writes a same-stem `.txt` containing a readable JSON assessment, saves the middle frame as a same-stem JPEG, updates the map data, then moves the original MP4 alongside both files. The default is up to three clips per run. Use `--limit 1` for a single paid trial. Run one processor at a time and use either desktop sync or the API workflow for a given folder pair.
 
 ## California cameras
 
@@ -58,7 +58,7 @@ Push to your OpenAI demo repository and select **GitHub Actions** under **Settin
 
 Enable the Google Drive API for the OAuth client. With `drive.file`, grant the app access to both folders and upload clips using the same OAuth app so they are visible to the processor. Files dropped in via other clients also need to be accessible to the OAuth app. [Google Drive scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth)
 
-Under **Actions → Publish First Break**, choose **deploy** to publish the site, **process** to assess clips already in Drive, or **capture-and-process** to capture fresh clips first. Enter a beach ID to run a single camera, or leave it blank to run the configured list. Actions saves each text assessment to Drive, commits the latest site data, and then moves the clip. A retry can reuse an existing assessment linked to the source file ID. Older clips get text assessments without replacing newer map data. Only the static site and the latest public assessment data are included in the Pages artifact.
+Under **Actions → Publish First Break**, choose **deploy** to publish the site, **process** to assess clips already in Drive, or **capture-and-process** to capture fresh clips first. Enter a beach ID to run a single camera, or leave it blank to run the configured list. Actions saves each assessment and its JPEG to Drive, commits the latest site data and frames, and then moves the clip. A retry can reuse an existing assessment linked to the source file ID. Older clips get text assessments without replacing newer map data. The Pages artifact contains the static site, the latest public assessment data and a single frame per assessed beach.
 
 ## Compare cost and setup
 

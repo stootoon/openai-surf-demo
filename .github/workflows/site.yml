@@ -92,10 +92,11 @@ jobs:
         env:
           BRANCH: ${{ github.event.repository.default_branch }}
         run: |
-          if ! git diff --quiet -- recommendations.json; then
+          git add recommendations.json
+          if [ -d frames ]; then git add -A -- frames; fi
+          if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git add recommendations.json
             git commit -m 'Publish OpenAI surf assessments'
             git push origin "HEAD:refs/heads/$BRANCH"
           fi
@@ -135,6 +136,7 @@ jobs:
         run: |
           mkdir _site
           cp index.html styles.css app.js recommendations.json _site/
+          if [ -d frames ]; then cp -R frames _site/; fi
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
