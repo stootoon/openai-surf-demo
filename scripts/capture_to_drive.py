@@ -16,7 +16,7 @@ from uuid import uuid4
 DRIVE = "https://www.googleapis.com/drive/v3/files"
 MAX_CLIP_BYTES = 5_000_000
 CAMERAS = {
-    "la-jolla-shores": "https://s156.ipcamlive.com/streams/9czvbfkwu158t2bqh/stream.m3u8",
+    "la-jolla-shores": "https://s59.ipcamlive.com/streams/3btnkcdpny9o7xkyw/stream.m3u8",
     "ano-nuevo": "https://video.parks.ca.gov/AnoNuevo/AnoMainLand.stream/playlist.m3u8",
 }
 

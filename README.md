@@ -30,7 +30,7 @@ The December slots at 17:13, 20:13 and 23:13 UK time correspond to 09:13, 12:13 
 
 | Beach ID | Source | Capture |
 | --- | --- | --- |
-| `la-jolla-shores` | [La Jolla Beach & Tennis Club north camera](https://www.ljbtc.com/beach-cam/) | Direct live HLS. Use this first for a shore-facing demo. |
+| `la-jolla-shores` | [La Jolla Beach & Tennis Club south camera](https://www.ljbtc.com/beach-cam/) | Direct live HLS. Use this first for a shore-facing demo. |
 | `ano-nuevo` | [California State Parks mainland camera](https://www.parks.ca.gov/?page_Id=31947) | Direct live HLS. The camera focuses on the elephant seal colony, so the surf view can be limited. |
 | `cowells`, `santa-cruz-main` | [USGS Santa Cruz CoastCams](https://www.usgs.gov/centers/pcmsc/science/using-video-imagery-study-coastal-change-santa-cruz-beaches) | Public imagery. These map entries can accept clips, but need a configured, verified video source to capture automatically. |
 | `fistral` | [Seaspray Cafe via Aspects Holidays](https://www.aspects-holidays.co.uk/webcams/newquay) | Uses the public webcam player. Retained for a like-for-like Cornwall comparison in daylight. |
