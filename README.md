@@ -94,3 +94,14 @@ Set these in **Settings → Secrets and variables → Actions** after the manual
 The uploader uses the Google Drive API with user OAuth. Its credential is separate from the Google OAuth connection inside Viso. If using the limited `drive.file` scope, grant the uploader app access to the watched folder as well. For a durable schedule, use an OAuth configuration whose refresh token will survive beyond Google's seven-day Testing expiry. [Google access scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth) · [Google OAuth token expiration](https://developers.google.com/identity/protocols/oauth2#expiration)
 
 The schedule runs once at 09:13, 12:13 and 15:13 UTC. It uploads at most one clip per slot with the scheduled uploader. Three successful imports at the observed rate of 1 credit per clip use 3 credits. Manual imports and any changes to the agent's charge count separately.
+
+### If Viso's connection test rejects the GitHub URL
+
+Use the [relay](relay/worker.mjs) as the Viso webhook endpoint. It acknowledges authenticated connection probes and forwards completed results to GitHub in the dispatch format, including results from Viso's default webhook body. Configure the agent to attach exactly one of the four surf suitability tags and send all four outcomes.
+
+Deploy the Worker from `relay/` using Wrangler and add the two credentials as [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/):
+
+- `VISO_WEBHOOK_SECRET` is a random secret generated for this connector.
+- `GITHUB_DISPATCH_TOKEN` is a fresh fine-grained token for `stootoon/viso-surf-demo` with Contents write access.
+
+In Viso, paste the deployed Worker URL as **Endpoint URL**, choose **Bearer Token**, and enter the value of `VISO_WEBHOOK_SECRET`. Use JSON and leave additional headers empty. Save and test, then attach the connector to the vision agent and upload a correctly named clip to the watched Drive folder.
