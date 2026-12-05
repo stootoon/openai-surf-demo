@@ -56,6 +56,10 @@ function selectBeach(beach, openPopup = true) {
     element("p", beach.explanation),
     timestamp,
   );
+  const otherRatings = ["intermediate", "advanced"]
+    .filter((skill) => beach.skillLevels?.[skill])
+    .map((skill) => `${skill[0].toUpperCase() + skill.slice(1)}: ${suitabilityLabels[beach.skillLevels[skill]]}`);
+  if (otherRatings.length) timestamp.before(element("p", otherRatings.join(" · "), "timestamp"));
   if (openPopup) markers.get(beach.id)?.openPopup();
 }
 

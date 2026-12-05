@@ -43,7 +43,11 @@ def apply(event, data, received_at):
     if not isinstance(summary, str) or not 1 <= len(summary.strip()) <= 1000:
         raise ValueError("Expected a short, non-empty summary")
     suitability = matches.pop()
+    levels = payload.get("skillLevels", {})
+    if any(level not in STATUS for level in levels.values()):
+        raise ValueError("Invalid skill-level suitability")
     beach.update(
+        skillLevels={"beginner": suitability, **levels},
         suitability=suitability,
         recommendation=STATUS[suitability],
         explanation=summary.strip(),
@@ -69,6 +73,11 @@ def main():
                     "filename": inputs["filename"],
                     "tags": [inputs["suitability"]],
                     "summary": inputs["summary"],
+                    "skillLevels": {
+                        skill: inputs[skill]
+                        for skill in ("intermediate", "advanced")
+                        if inputs.get(skill) not in (None, "not_reported")
+                    },
                 },
             }
         data = json.loads(args.data.read_text(encoding="utf-8"))

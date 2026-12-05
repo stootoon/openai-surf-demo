@@ -56,10 +56,10 @@ The [pilot results](pilot/README.md#first-run-results) document the first Manly 
 
 The Drive connector imports clips and Viso Email Output sends one result per clip. The pilot publishes results through a manually triggered GitHub Action. The scheduled capture workflow remains separate.
 
-1. In Viso, add your own inbox to the Email Output group and attach the group to the surf agent. Configure per-item alerts for every completed clip, including insufficient evidence.
-2. Ask Viso to use the email subject **First Break surf result**. Include the original filename from `{{file.name}}`, exactly one suitability tag (`favourable`, `mixed`, `unfavourable`, or `insufficient_evidence`), and a short summary from `{{ai.summary}}` covering only visible surf conditions. [Viso Email Output](https://docs.now.viso.ai/email)
+1. In Viso, attach the Email Alert connection named **My self** to the surf agent. Configure per-item alerts for every completed clip, including insufficient evidence.
+2. Ask Viso to use the email subject **First Break surf result**. Include the original filename from `{{file.name}}`, one suitability rating per skill level using `favourable`, `mixed`, `unfavourable`, or `insufficient_evidence`. Format the ratings as `beginner: mixed; intermediate: mixed; advanced: favourable`, and a short summary from `{{ai.summary}}` covering only visible surf conditions. [Viso Email Output](https://docs.now.viso.ai/email)
 3. Upload one five-second clip to the watched Drive folder. Use the actual UTC capture time in `BEACH-ID_YYYYMMDDTHHMMSSZ.mp4`, with `gwithian`, `perranporth`, or `fistral` as the beach ID.
-4. In [Publish First Break](https://github.com/stootoon/viso-surf-demo/actions/workflows/site.yml), click **Run workflow** and enter the filename, suitability, and summary from the email. Review the summary before publishing. A valid new result updates one beach and redeploys the site. Older or duplicate captures preserve the current result. Leave filename and summary blank to redeploy the existing site.
+4. In [Publish First Break](https://github.com/stootoon/viso-surf-demo/actions/workflows/site.yml), click **Run workflow** and enter the filename, each skill-level rating, and summary from the email. Review the summary before publishing. The beginner rating determines the map colour. A valid new result updates one beach and redeploys the site. Older or duplicate captures preserve the current result. Leave filename and summary blank to redeploy the existing site.
 
 ### Enable scheduled capture
 

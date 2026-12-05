@@ -8,9 +8,27 @@ on:
         description: Original clip filename from the Viso email (leave blank to redeploy)
         type: string
       suitability:
-        description: Suitability from Viso
+        description: Beginner suitability from Viso
         type: choice
         options:
+          - insufficient_evidence
+          - favourable
+          - mixed
+          - unfavourable
+      intermediate:
+        description: Intermediate suitability from Viso
+        type: choice
+        options:
+          - not_reported
+          - insufficient_evidence
+          - favourable
+          - mixed
+          - unfavourable
+      advanced:
+        description: Advanced suitability from Viso
+        type: choice
+        options:
+          - not_reported
           - insufficient_evidence
           - favourable
           - mixed
