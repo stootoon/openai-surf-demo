@@ -40,7 +40,7 @@ One five-second surf webcam clip was processed at **1 credit**. At that measured
 | --- | --- | --- |
 | Gwithian | [Sunset Surf](https://www.sunset-surf.com/gwithian-webcam/) | The page embeds a Surfline player. Excluded from automatic capture under Surfline's published restrictions. |
 | Perranporth | [The Watering Hole](https://thewateringhole.co.uk/webcam/) | Public viewing page identified. A working short-clip source has yet to be verified. |
-| Fistral | [The Headland](https://www.headlandhotel.co.uk/watch-the-waves/) | Embeds a Roundshot viewer. A working short-clip source has yet to be verified. |
+| Fistral | [Seaspray Cafe via Aspects Holidays](https://www.aspects-holidays.co.uk/webcams/newquay) | The grabber opens the public Ozolio player session and uses its HLS stream. A live five-second capture was verified. |
 
 The pilot will use a few seconds at a time from a public feed. The site will publish only text findings and timestamps. The Sunset Surf and Fistral Beach pages both embed Surfline players, whose [terms](https://www.surfline.com/terms-of-use) restrict automated access and extraction.
 
@@ -61,6 +61,16 @@ The Drive connector imports clips and Viso Email Output sends one result per cli
 3. Upload one five-second clip to the watched Drive folder. Use the actual UTC capture time in `BEACH-ID_YYYYMMDDTHHMMSSZ.mp4`, with `gwithian`, `perranporth`, or `fistral` as the beach ID.
 4. In [Publish First Break](https://github.com/stootoon/viso-surf-demo/actions/workflows/site.yml), click **Run workflow** and enter the filename, each skill-level rating, and summary from the email. Review the summary before publishing. The beginner rating determines the map colour. A valid new result updates one beach and redeploys the site. Older or duplicate captures preserve the current result. Leave filename and summary blank to redeploy the existing site.
 
+### Capture a webcam clip locally
+
+Install FFmpeg with both `ffmpeg` and `ffprobe` on your PATH. The Fistral grabber uses the public Seaspray Cafe stream by default. For other beaches, set `CAMERA_URL` to a direct public HTTPS video stream such as an HLS playlist.
+
+```sh
+python3 scripts/capture_to_drive.py --beach fistral --output-dir /tmp
+```
+
+This saves a five-second, silent MP4 named with the beach ID and UTC capture time. To let Google Drive for desktop upload it, point `--output-dir` at the synced **incoming** folder that Viso watches. To upload directly through the Drive API, set the Drive credentials below and use `--upload` in place of `--output-dir`. Run it once per beach with that beach's own stream URL. An upload to the watched folder may trigger a Viso analysis that uses credits.
+
 ### Enable scheduled capture
 
 Set these in **Settings → Secrets and variables → Actions** after the manual upload succeeds.
@@ -69,7 +79,7 @@ Set these in **Settings → Secrets and variables → Actions** after the manual
 | --- | --- | --- |
 | Variable | `BEACH_ID` | `gwithian`, `perranporth`, or `fistral` |
 | Variable | `DRIVE_FOLDER_ID` | ID of the folder watched by Viso |
-| Secret | `CAMERA_URL` | Direct public HTTPS video URL readable by FFmpeg |
+| Secret | `CAMERA_URL` | Direct public HTTPS video URL readable by FFmpeg. Optional for Fistral. |
 | Secret | `DRIVE_CLIENT_ID` | Google OAuth client ID for the uploader |
 | Secret | `DRIVE_CLIENT_SECRET` | Google OAuth client secret |
 | Secret | `DRIVE_REFRESH_TOKEN` | Offline refresh token for the account with upload access to the folder |
@@ -77,4 +87,4 @@ Set these in **Settings → Secrets and variables → Actions** after the manual
 
 The uploader uses the Google Drive API with user OAuth. Its credential is separate from the Google OAuth connection inside Viso. If using the limited `drive.file` scope, grant the uploader app access to the watched folder as well. For a durable schedule, use an OAuth configuration whose refresh token will survive beyond Google's seven-day Testing expiry. [Google access scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth) · [Google OAuth token expiration](https://developers.google.com/identity/protocols/oauth2#expiration)
 
-The schedule runs once at 09:13, 12:13 and 15:13 UTC. It uploads at most one clip per slot with the scheduled uploader. Three successful imports at the observed rate of 1 credit per clip use 3 credits. Manual imports and any changes to the agent's charge count separately.
+The schedule runs once at 09:13, 12:13 and 15:13 UTC for the configured beach. It checks Drive for a prior upload from the same slot, including files moved to the processed folder. Three successful imports at the observed rate of 1 credit per clip use 3 credits. Manual imports and any changes to the agent's charge count separately.

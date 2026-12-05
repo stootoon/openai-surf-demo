@@ -1,9 +1,11 @@
-"""Capture five seconds from the configured public feed and upload to Drive."""
+"""Capture five seconds from a public webcam and export the clip."""
+import argparse
 from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
 import re
+from shutil import copyfile
 import subprocess
 from tempfile import TemporaryDirectory
 from urllib.error import HTTPError
@@ -12,6 +14,7 @@ from urllib.request import Request, urlopen
 from uuid import uuid4
 
 DRIVE = "https://www.googleapis.com/drive/v3/files"
+MAX_CLIP_BYTES = 5_000_000
 
 
 def request_json(url, *, token=None, body=None, content_type=None):
@@ -24,7 +27,35 @@ def request_json(url, *, token=None, body=None, content_type=None):
         with urlopen(Request(url, data=body, headers=headers), timeout=45) as response:
             return json.load(response)
     except HTTPError as error:
-        raise SystemExit(f"Google API request failed with HTTP {error.code}") from None
+        raise SystemExit(f"Request to {urlsplit(url).hostname} failed with HTTP {error.code}") from None
+
+
+def fistral_stream():
+    """Open the public Seaspray Cafe player session and return its HLS URL."""
+    endpoint = "https://relay.ozolio.com/ses.api?"
+    session = request_json(endpoint + urlencode({
+        "cmd": "init",
+        "oid": "CID_UUEL0000164B",
+        "ver": 5,
+        "channel": "",
+        "control": 0,
+        "document": "https://www.aspects-holidays.co.uk/webcams/newquay",
+    }))
+    output = next((item for item in session.get("outputs", []) if "M3U8" in item["formats"]), None)
+    if not output:
+        raise SystemExit("The Fistral webcam did not offer a live HLS stream")
+    playback = request_json(endpoint + urlencode({
+        "cmd": "open",
+        "oid": session["session"]["id"],
+        "output": output["id"],
+        "format": "M3U8",
+        "profile": "",
+        "timeout": 75,
+    }))
+    output = playback.get("output", {})
+    if output.get("state") != "Active" or output.get("format") != "M3U8":
+        raise SystemExit("The Fistral webcam stream is unavailable")
+    return output["source"]
 
 
 def capture(feed, clip):
@@ -32,74 +63,126 @@ def capture(feed, clip):
         "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
         "-i", feed, "-map", "0:v:0", "-an", "-t", "5",
         "-vf", "scale=-2:'min(540,ih)'", "-c:v", "libx264", "-pix_fmt", "yuv420p",
-        "-movflags", "+faststart", str(clip),
+        "-maxrate", "3M", "-bufsize", "3M", "-movflags", "+faststart", str(clip),
     ], check=True, timeout=55, stderr=subprocess.DEVNULL)
     duration = subprocess.check_output([
         "ffprobe", "-v", "error", "-show_entries", "format=duration",
         "-of", "default=noprint_wrappers=1:nokey=1", str(clip),
     ], text=True, timeout=10)
-    if float(duration) < 4.5 or clip.stat().st_size > 200_000_000:
+    if float(duration) < 4.5 or clip.stat().st_size > MAX_CLIP_BYTES:
         raise SystemExit("Capture did not produce a usable five-second clip")
 
 
-def main():
-    now = datetime.now(timezone.utc)
-    hour = int(os.environ["CAPTURE_SCHEDULE"].split()[1])
-    if now.hour != hour:
-        print("Skipping a delayed run outside its scheduled UTC hour.")
-        return
-
-    beach = os.environ["BEACH_ID"]
-    feed = os.environ["CAMERA_URL"]
-    folder = os.environ["DRIVE_FOLDER_ID"]
-    data = json.loads(Path("recommendations.json").read_text(encoding="utf-8"))
-    if beach not in {item["id"] for item in data["beaches"]}:
-        raise SystemExit("BEACH_ID is not in recommendations.json")
-    source = urlsplit(feed)
-    if source.scheme != "https" or not source.hostname or source.username or source.password:
-        raise SystemExit("CAMERA_URL must be a direct, public HTTPS video source")
-    if not re.fullmatch(r"[A-Za-z0-9_-]+", folder):
-        raise SystemExit("DRIVE_FOLDER_ID must be a folder ID")
-
+def drive_token():
     credentials = urlencode({
         "client_id": os.environ["DRIVE_CLIENT_ID"],
         "client_secret": os.environ["DRIVE_CLIENT_SECRET"],
         "refresh_token": os.environ["DRIVE_REFRESH_TOKEN"],
         "grant_type": "refresh_token",
     }).encode()
-    token = request_json(
+    return request_json(
         "https://oauth2.googleapis.com/token", body=credentials,
         content_type="application/x-www-form-urlencoded",
     )["access_token"]
 
-    slot = f"{beach}_{now:%Y%m%dT%H}"
+
+
+def already_uploaded(token, slot):
     query = urlencode({
-        "q": f"'{folder}' in parents and trashed = false and appProperties has {{ key='captureSlot' and value='{slot}' }}",
+        "q": f"trashed = false and appProperties has {{ key='captureSlot' and value='{slot}' }}",
         "fields": "files(id)",
         "pageSize": 1,
     })
-    if request_json(f"{DRIVE}?{query}", token=token)["files"]:
-        print("This scheduled capture is already in Drive.")
+    return bool(request_json(f"{DRIVE}?{query}", token=token)["files"])
+
+
+def upload_clip(clip, folder, token, slot):
+    metadata = {"name": clip.name, "parents": [folder]}
+    if slot:
+        metadata["appProperties"] = {"captureSlot": slot}
+    boundary = uuid4().hex
+    body = (
+        f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
+        f"{json.dumps(metadata)}\r\n--{boundary}\r\nContent-Type: video/mp4\r\n\r\n"
+    ).encode() + clip.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
+    request_json(
+        "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",
+        token=token, body=body, content_type=f"multipart/related; boundary={boundary}",
+    )
+    print(f"Uploaded {clip.name} to Drive.")
+
+
+def copy_clip(clip, output_dir):
+    destination = output_dir / clip.name
+    if destination.exists():
+        raise SystemExit("A clip with this timestamp already exists")
+    with TemporaryDirectory(dir=output_dir, prefix=".first-break-") as staging:
+        staged = Path(staging) / "clip.part"
+        copyfile(clip, staged)
+        staged.replace(destination)
+    print(f"Saved {destination}")
+
+
+def main():
+    data_file = Path(__file__).resolve().parents[1] / "recommendations.json"
+    data = json.loads(data_file.read_text(encoding="utf-8"))
+    beaches = [item["id"] for item in data["beaches"]]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--beach", choices=beaches, default=os.getenv("BEACH_ID"))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--output-dir", type=Path, help="Save to an existing local or Google Drive-synced folder")
+    mode.add_argument("--upload", action="store_true", help="Upload directly to Drive using OAuth")
+    args = parser.parse_args()
+
+    schedule = os.getenv("CAPTURE_SCHEDULE")
+    if not schedule and not (args.output_dir or args.upload):
+        parser.error("choose --output-dir or --upload")
+    if args.beach not in beaches:
+        parser.error("choose a beach with --beach or BEACH_ID")
+    if args.output_dir and not args.output_dir.is_dir():
+        parser.error("--output-dir must be an existing folder")
+
+    now = datetime.now(timezone.utc)
+    if schedule and now.hour != int(schedule.split()[1]):
+        print("Skipping a delayed run outside its scheduled UTC hour.")
         return
 
-    filename = f"{beach}_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.mp4"
+    feed = os.getenv("CAMERA_URL")
+    if not feed and args.beach == "fistral":
+        feed = fistral_stream()
+    if not feed:
+        parser.error("set CAMERA_URL to a direct public HTTPS video source")
+    source = urlsplit(feed)
+    if source.scheme != "https" or not source.hostname or source.username or source.password:
+        parser.error("set CAMERA_URL to a direct public HTTPS video source")
+
+    slot = f"{args.beach}_{now:%Y%m%dT%H}" if schedule else None
+    if not args.output_dir:
+        folder = os.getenv("DRIVE_FOLDER_ID", "")
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", folder):
+            parser.error("set DRIVE_FOLDER_ID to the folder ID")
+        required = ("DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN")
+        missing = [name for name in required if not os.getenv(name)]
+        if missing:
+            parser.error("set " + ", ".join(missing))
+        token = drive_token()
+        if slot and already_uploaded(token, slot):
+            print("This scheduled capture is already in Drive.")
+            return
+
+    filename = f"{args.beach}_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.mp4"
     with TemporaryDirectory() as directory:
         clip = Path(directory) / filename
         try:
             capture(feed, clip)
+        except FileNotFoundError:
+            parser.exit(1, "Install FFmpeg and ensure ffmpeg and ffprobe are on PATH.\n")
         except (subprocess.SubprocessError, ValueError):
-            raise SystemExit("The configured feed did not return a usable clip") from None
-        metadata = {"name": filename, "parents": [folder], "appProperties": {"captureSlot": slot}}
-        boundary = uuid4().hex
-        body = (
-            f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
-            f"{json.dumps(metadata)}\r\n--{boundary}\r\nContent-Type: video/mp4\r\n\r\n"
-        ).encode() + clip.read_bytes() + f"\r\n--{boundary}--\r\n".encode()
-        request_json(
-            "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",
-            token=token, body=body, content_type=f"multipart/related; boundary={boundary}",
-        )
-    print(f"Uploaded {filename} to Drive.")
+            parser.exit(1, "The configured feed did not return a usable clip.\n")
+        if args.output_dir:
+            copy_clip(clip, args.output_dir)
+        else:
+            upload_clip(clip, folder, token, slot)
 
 
 if __name__ == "__main__":
