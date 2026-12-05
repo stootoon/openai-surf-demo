@@ -58,25 +58,30 @@
       "frame": "frames/la-jolla-shores_20261205T182759Z.jpg"
     },
     {
-      "id": "ano-nuevo",
-      "name": "Año Nuevo",
+      "id": "san-elijo",
+      "name": "San Elijo State Beach",
       "region": "California",
       "coordinates": [
-        37.108,
-        -122.337
+        33.017,
+        -117.282
       ],
       "suitability": "insufficient_evidence",
-      "recommendation": "Insufficient visible evidence",
-      "explanation": "The frames show a sandy beach with resting seals, but no visible ocean surf, breakers, whitewater, or chop to assess surf conditions.",
-      "source": "openai",
-      "capturedAt": "2026-12-05T18:28:02+00:00",
-      "analysedAt": "2026-12-05T18:28:18.458707+00:00",
-      "skillLevels": {
-        "beginner": "insufficient_evidence",
-        "intermediate": "insufficient_evidence",
-        "advanced": "insufficient_evidence"
-      },
-      "frame": "frames/ano-nuevo_20261205T182802Z.jpg"
+      "recommendation": "Awaiting a clip",
+      "explanation": "An assessment will appear when the first clip is processed.",
+      "source": "pending"
+    },
+    {
+      "id": "stinson",
+      "name": "Stinson Beach",
+      "region": "California",
+      "coordinates": [
+        37.896,
+        -122.64
+      ],
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "An assessment will appear when the first clip is processed.",
+      "source": "pending"
     },
     {
       "id": "cowells",

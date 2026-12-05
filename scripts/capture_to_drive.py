@@ -18,7 +18,8 @@ MAX_CLIP_BYTES = 5_000_000
 CAMERAS = {
     "la-jolla-shores": "https://s59.ipcamlive.com/streams/3btnkcdpny9o7xkyw/stream.m3u8",
     "santa-cruz-main": "https://stage-ams.srv.axds.co/stream/adaptive/cencoos/santacruzwharf/hls.m3u8",
-    "ano-nuevo": "https://video.parks.ca.gov/AnoNuevo/AnoMainLand.stream/playlist.m3u8",
+    "san-elijo": "https://stage-ams.srv.axds.co/stream/adaptive/sccoos/san_elijo/hls.m3u8",
+    "stinson": "https://stage-ams.srv.axds.co/stream/adaptive/cencoos/stinson/hls.m3u8",
 }
 
 

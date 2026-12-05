@@ -31,7 +31,8 @@ The December slots at 17:13, 20:13 and 23:13 UK time correspond to 09:13, 12:13 
 | Beach ID | Source | Capture |
 | --- | --- | --- |
 | `la-jolla-shores` | [La Jolla Beach & Tennis Club south camera](https://www.ljbtc.com/beach-cam/) | Direct live HLS. Use this first for a shore-facing demo. |
-| `ano-nuevo` | [California State Parks mainland camera](https://www.parks.ca.gov/?page_Id=31947) | Direct live HLS. The camera focuses on the elephant seal colony, so the surf view can be limited. |
+| `san-elijo` | [WebCOOS San Elijo State Beach camera](https://webcoos.org/cameras/san_elijo/) | Direct live HLS from the lifeguard tower with a close view of breaking waves. |
+| `stinson` | [WebCOOS Stinson Beach northwest camera](https://webcoos.org/cameras/stinson/) | Direct live HLS looking along the beach and across the surf zone. |
 | `santa-cruz-main` | [WebCOOS Santa Cruz Wharf camera](https://webcoos.org/cameras/santacruzwharf) | Direct live HLS looking toward Main Beach and the Boardwalk. |
 | `cowells` | [USGS Santa Cruz CoastCams](https://www.usgs.gov/centers/pcmsc/science/using-video-imagery-study-coastal-change-santa-cruz-beaches) | Public imagery. Clip capture needs a working video feed. |
 | `fistral` | [Seaspray Cafe via Aspects Holidays](https://www.aspects-holidays.co.uk/webcams/newquay) | Uses the public webcam player. Retained for a like-for-like Cornwall comparison in daylight. |
@@ -47,7 +48,7 @@ Push to your OpenAI demo repository and select **GitHub Actions** under **Settin
 | Variable | `DRIVE_INCOMING_FOLDER_ID` | ID of `openai-surf-demo` |
 | Variable | `DRIVE_PROCESSED_FOLDER_ID` | ID of `openai-surf-proc` |
 | Variable | `BEACH_ID` | Default capture beach and the beach to which a scheduled `CAMERA_URL` override applies |
-| Variable | `CAPTURE_BEACHES` | Up to four space-separated IDs for each scheduled slot, e.g. `la-jolla-shores ano-nuevo santa-cruz-main` |
+| Variable | `CAPTURE_BEACHES` | Up to four space-separated IDs for each scheduled slot, e.g. `la-jolla-shores san-elijo stinson santa-cruz-main` |
 | Secret | `DRIVE_CLIENT_ID` | Google OAuth client ID |
 | Secret | `DRIVE_CLIENT_SECRET` | Google OAuth client secret |
 | Secret | `DRIVE_REFRESH_TOKEN` | Offline refresh token with access to both folders and their clips |
