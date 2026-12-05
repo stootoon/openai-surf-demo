@@ -1,4 +1,4 @@
-"""Apply a GitHub repository_dispatch event to the public recommendations."""
+"""Apply a Viso result from a GitHub Actions event to the public recommendations."""
 import argparse
 from datetime import datetime, timedelta, timezone
 import json
@@ -61,6 +61,16 @@ def main():
     args = parser.parse_args()
     try:
         event = json.loads(args.event.read_text(encoding="utf-8"))
+        if "inputs" in event:
+            inputs = event["inputs"]
+            event = {
+                "action": "viso_result",
+                "client_payload": {
+                    "filename": inputs["filename"],
+                    "tags": [inputs["suitability"]],
+                    "summary": inputs["summary"],
+                },
+            }
         data = json.loads(args.data.read_text(encoding="utf-8"))
         if apply(event, data, datetime.now(timezone.utc)):
             temporary = args.data.with_suffix(".tmp")

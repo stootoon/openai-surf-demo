@@ -3,14 +3,27 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  repository_dispatch:
-    types: [viso_result]
+    inputs:
+      filename:
+        description: Original clip filename from the Viso email (leave blank to redeploy)
+        type: string
+      suitability:
+        description: Suitability from Viso
+        type: choice
+        options:
+          - insufficient_evidence
+          - favourable
+          - mixed
+          - unfavourable
+      summary:
+        description: Short surf observation from Viso
+        type: string
 
 permissions: {}
 
 jobs:
   update:
-    if: github.event_name == 'repository_dispatch'
+    if: github.event_name == 'workflow_dispatch' && (inputs.filename != '' || inputs.summary != '')
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -28,7 +41,7 @@ jobs:
             python3 scripts/apply_viso_result.py "$GITHUB_EVENT_PATH"
             if git diff --quiet -- recommendations.json; then exit 0; fi
             git add recommendations.json
-            git commit -m 'Update surf recommendation from Viso'
+            git commit -m 'Import surf recommendation from Viso email'
             if git push origin "HEAD:refs/heads/$BRANCH"; then exit 0; fi
           done
           exit 1

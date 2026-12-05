@@ -52,30 +52,14 @@ Viso's [Referral Affiliate programme](https://viso.ai/partner-program/) supplies
 
 The [pilot results](pilot/README.md#first-run-results) document the first Manly Beach comparison. The nine-second video returned assessments for all three skill levels. The still gave a limited beginner assessment, and the composite returned insufficient visible evidence. A subsequent five-second webcam clip processed successfully for 1 credit. Assessment accuracy and repeatable per-clip pricing remain unverified. The Cornwall demo continues to use mock data.
 
-## Connect the one-beach pilot
+## Run the one-beach pilot using Viso Email Output
 
-The two GitHub Actions workflows cover capture and publication separately. The Pages workflow publishes only the four static frontend files. It runs on pushes to `main`, manual dispatch, and valid Viso results.
+The Drive connector imports clips and Viso Email Output sends one result per clip. The pilot publishes results through a manually triggered GitHub Action. The scheduled capture workflow remains separate.
 
-1. Push this project to a GitHub repository with `main` as its default branch. Set **Settings → Pages → Source** to **GitHub Actions**, then run **Publish First Break** from the Actions tab to publish the mock site.
-2. Create a private Drive folder for incoming clips and select it in Viso's Google Drive input connector. Attach that connector to the vision agent.
-3. Give the agent the four exact tags `favourable`, `mixed`, `unfavourable`, and `insufficient_evidence`. Ask it to assign exactly one per clip and write a short plain-text summary limited to visible wave conditions. Route all four outcomes to the webhook, including insufficient evidence.
-4. Configure the Viso webhook to POST JSON to `https://api.github.com/repos/OWNER/REPO/dispatches`. Select **Bearer Token** and enter a fine-grained GitHub token restricted to this repository with **Contents: write**. Set `Accept: application/vnd.github+json` in **Additional headers**. The token lives in the Viso connector. [GitHub dispatch endpoint](https://docs.github.com/en/rest/repos/repos#create-a-repository-dispatch-event)
-5. Ask Viso Agent in chat to use the following custom webhook body, using the documented filename, tags and AI summary variables. The rendered tags must be a JSON array and the summary a JSON-escaped string. [Viso custom output messages](https://docs.now.viso.ai/custom-output-messages)
-
-   ```json
-   {
-     "event_type": "viso_result",
-     "client_payload": {
-       "filename": "perranporth_20261205T120000Z.mp4",
-       "tags": ["insufficient_evidence"],
-       "summary": "Spray obscures the breaking waves."
-     }
-   }
-   ```
-
-   Map those example values to `{{file.name}}`, `{{item.tags}}`, and `{{ai.summary}}`. Configure the body on the agent. **Advanced JSON** in the webhook connector configures request headers. [Viso webhook docs](https://docs.now.viso.ai/webhook-api)
-
-6. Upload one five-second clip to Drive. Use the exact filename pattern `BEACH-ID_YYYYMMDDTHHMMSSZ.mp4` with its UTC capture time and an existing beach ID. A valid result updates that beach and deploys the site. Older or duplicate capture timestamps preserve the current entry. The map displays the webcam capture time and labels other beaches as mock until their first result arrives.
+1. In Viso, add your own inbox to the Email Output group and attach the group to the surf agent. Configure per-item alerts for every completed clip, including insufficient evidence.
+2. Ask Viso to use the email subject **First Break surf result**. Include the original filename from `{{file.name}}`, exactly one suitability tag (`favourable`, `mixed`, `unfavourable`, or `insufficient_evidence`), and a short summary from `{{ai.summary}}` covering only visible surf conditions. [Viso Email Output](https://docs.now.viso.ai/email)
+3. Upload one five-second clip to the watched Drive folder. Use the actual UTC capture time in `BEACH-ID_YYYYMMDDTHHMMSSZ.mp4`, with `gwithian`, `perranporth`, or `fistral` as the beach ID.
+4. In [Publish First Break](https://github.com/stootoon/viso-surf-demo/actions/workflows/site.yml), click **Run workflow** and enter the filename, suitability, and summary from the email. Review the summary before publishing. A valid new result updates one beach and redeploys the site. Older or duplicate captures preserve the current result. Leave filename and summary blank to redeploy the existing site.
 
 ### Enable scheduled capture
 
@@ -94,14 +78,3 @@ Set these in **Settings → Secrets and variables → Actions** after the manual
 The uploader uses the Google Drive API with user OAuth. Its credential is separate from the Google OAuth connection inside Viso. If using the limited `drive.file` scope, grant the uploader app access to the watched folder as well. For a durable schedule, use an OAuth configuration whose refresh token will survive beyond Google's seven-day Testing expiry. [Google access scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth) · [Google OAuth token expiration](https://developers.google.com/identity/protocols/oauth2#expiration)
 
 The schedule runs once at 09:13, 12:13 and 15:13 UTC. It uploads at most one clip per slot with the scheduled uploader. Three successful imports at the observed rate of 1 credit per clip use 3 credits. Manual imports and any changes to the agent's charge count separately.
-
-### If Viso's connection test rejects the GitHub URL
-
-Use the [relay](relay/worker.mjs) as the Viso webhook endpoint. It acknowledges authenticated connection probes and forwards completed results to GitHub in the dispatch format, including results from Viso's default webhook body. Configure the agent to attach exactly one of the four surf suitability tags and send all four outcomes.
-
-Deploy the Worker from `relay/` using Wrangler and add the two credentials as [Cloudflare Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/):
-
-- `VISO_WEBHOOK_SECRET` is a random secret generated for this connector.
-- `GITHUB_DISPATCH_TOKEN` is a fresh fine-grained token for `stootoon/viso-surf-demo` with Contents write access.
-
-In Viso, paste the deployed Worker URL as **Endpoint URL**, choose **Bearer Token**, and enter the value of `VISO_WEBHOOK_SECRET`. Use JSON and leave additional headers empty. Save and test, then attach the connector to the vision agent and upload a correctly named clip to the watched Drive folder.
