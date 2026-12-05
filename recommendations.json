@@ -46,16 +46,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible surf shows multiple small breaking lines with scattered whitewater and light chop; the shorebreak looks gentle, while the outside lines are more organized but not strongly powerful.",
+      "explanation": "Visible surf shows multiple breaking lines with broad whitewater bands and some choppy texture farther out, while the inside looks comparatively calmer.",
       "source": "openai",
-      "capturedAt": "2026-12-05T18:27:59+00:00",
-      "analysedAt": "2026-12-05T18:28:15.078463+00:00",
+      "capturedAt": "2026-12-05T18:40:13+00:00",
+      "analysedAt": "2026-12-05T18:40:31.296112+00:00",
       "skillLevels": {
         "beginner": "favourable",
-        "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "intermediate": "favourable",
+        "advanced": "mixed"
       },
-      "frame": "frames/la-jolla-shores_20261205T182759Z.jpg"
+      "frame": "frames/la-jolla-shores_20261205T184013Z.jpg"
     },
     {
       "id": "san-elijo",
@@ -65,10 +65,18 @@
         33.017,
         -117.282
       ],
-      "suitability": "insufficient_evidence",
-      "recommendation": "Awaiting a clip",
-      "explanation": "An assessment will appear when the first clip is processed.",
-      "source": "pending"
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "Visible surf shows multiple lines of small to moderate breaking waves with broad patches of whitewater and some surface chop; conditions look more suitable for whitewater practice than clean open-face surfing.",
+      "source": "openai",
+      "capturedAt": "2026-12-05T18:40:17+00:00",
+      "analysedAt": "2026-12-05T18:40:36.622607+00:00",
+      "skillLevels": {
+        "beginner": "favourable",
+        "intermediate": "mixed",
+        "advanced": "mixed"
+      },
+      "frame": "frames/san-elijo_20261205T184017Z.jpg"
     },
     {
       "id": "stinson",
@@ -78,10 +86,18 @@
         37.896,
         -122.64
       ],
-      "suitability": "insufficient_evidence",
-      "recommendation": "Awaiting a clip",
-      "explanation": "An assessment will appear when the first clip is processed.",
-      "source": "pending"
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "Visible small to moderate shorebreak and multiple lines of whitewater with some surface chop; the surf looks most suitable for beginner whitewater practice, with only mixed appeal for intermediate surfers and limited visible challenge for advanced surfers.",
+      "source": "openai",
+      "capturedAt": "2026-12-05T18:40:20+00:00",
+      "analysedAt": "2026-12-05T18:40:42.883363+00:00",
+      "skillLevels": {
+        "beginner": "favourable",
+        "intermediate": "mixed",
+        "advanced": "unfavourable"
+      },
+      "frame": "frames/stinson_20261205T184020Z.jpg"
     },
     {
       "id": "cowells",
@@ -104,18 +120,18 @@
         36.963,
         -122.018
       ],
-      "suitability": "favourable",
-      "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "The surf zone looks very small and mostly smooth, with a thin line of light whitewater near the shore and little visible chop or breaking surf.",
+      "suitability": "unfavourable",
+      "recommendation": "Look for gentler waves elsewhere",
+      "explanation": "Visible water looks mostly calm with only slight nearshore texture and no clear breaking waves or whitewater; conditions appear poor for beginner whitewater practice and not promising for intermediate surfing.",
       "source": "openai",
-      "capturedAt": "2026-12-05T18:32:20+00:00",
-      "analysedAt": "2026-12-05T18:32:28.603535+00:00",
+      "capturedAt": "2026-12-05T18:40:23+00:00",
+      "analysedAt": "2026-12-05T18:40:48.703902+00:00",
       "skillLevels": {
-        "beginner": "favourable",
-        "intermediate": "favourable",
-        "advanced": "favourable"
+        "beginner": "unfavourable",
+        "intermediate": "unfavourable",
+        "advanced": "insufficient_evidence"
       },
-      "frame": "frames/santa-cruz-main_20261205T183220Z.jpg"
+      "frame": "frames/santa-cruz-main_20261205T184023Z.jpg"
     }
   ]
 }
