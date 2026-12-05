@@ -73,6 +73,30 @@ function showMapMessage(message) {
   mapStatus.hidden = false;
 }
 
+// Place close pins on a pixel grid so their click targets remain distinct.
+function spacePins(points, gap) {
+  const placed = [];
+  const fits = ([x, y]) => placed.every(([px, py]) =>
+    Math.abs(x - px) >= gap || Math.abs(y - py) >= gap);
+
+  for (const point of points) {
+    let position = point;
+    for (let ring = 1; !fits(position); ring++) {
+      const offsets = [];
+      for (let x = -ring; x <= ring; x++) {
+        for (let y = -ring; y <= ring; y++) {
+          if (Math.max(Math.abs(x), Math.abs(y)) === ring) offsets.push([x, y]);
+        }
+      }
+      offsets.sort(([ax, ay], [bx, by]) => ax * ax + ay * ay - bx * bx - by * by);
+      const free = offsets.map(([x, y]) => [point[0] + x * gap, point[1] + y * gap]).find(fits);
+      if (free) position = free;
+    }
+    placed.push(position);
+  }
+  return placed;
+}
+
 function renderMap(beaches) {
   if (!window.L) {
     document.querySelector("#map").hidden = true;
@@ -88,17 +112,20 @@ function renderMap(beaches) {
     showMapMessage("Some map tiles could not load. Beach markers and details are still available.");
   }).addTo(map);
 
+  const pinSize = 34;
+  const pins = L.layerGroup().addTo(map);
+  const leaders = L.layerGroup().addTo(map);
   for (const beach of beaches) {
     const icon = L.divIcon({
       className: `beach-marker ${beach.suitability}`,
-      iconSize: [34, 34],
-      iconAnchor: [17, 17],
+      iconSize: [pinSize, pinSize],
+      iconAnchor: [pinSize / 2, pinSize / 2],
       popupAnchor: [0, -19],
     });
     const marker = L.marker(beach.coordinates, {
       icon,
       title: `${beach.name} · ${suitabilityLabels[beach.suitability]}`,
-    }).addTo(map);
+    });
     const popup = element("div", "");
     const live = beach.source === "openai";
     const date = beach.capturedAt || beach.analysedAt;
@@ -113,11 +140,33 @@ function renderMap(beaches) {
     markers.set(beach.id, marker);
   }
   const regions = document.querySelector("#region");
-  const centerRegion = () => {
-    const local = beaches.filter((beach) => (beach.region || "Cornwall") === regions.value);
-    map.closePopup();
-    map.fitBounds(local.map((beach) => beach.coordinates), { padding: [42, 42], maxZoom: 11 });
+  let local = [];
+  const positionPins = () => {
+    leaders.clearLayers();
+    const points = local.map((beach) => {
+      const point = map.project(beach.coordinates);
+      return [point.x, point.y];
+    });
+    spacePins(points, pinSize + 6).forEach((position, index) => {
+      const beach = local[index];
+      const coordinates = position === points[index] ? beach.coordinates : map.unproject(position);
+      markers.get(beach.id).setLatLng(coordinates);
+      if (position !== points[index]) {
+        L.polyline([beach.coordinates, coordinates], {
+          interactive: false, color: "#334c59", weight: 2, opacity: 0.8,
+        }).addTo(leaders);
+      }
+    });
   };
+  const centerRegion = () => {
+    local = beaches.filter((beach) => (beach.region || "Cornwall") === regions.value);
+    map.closePopup();
+    pins.clearLayers();
+    map.fitBounds(local.map((beach) => beach.coordinates), { padding: [60, 60], maxZoom: 11 });
+    positionPins();
+    local.forEach((beach) => pins.addLayer(markers.get(beach.id)));
+  };
+  map.on("zoomend", positionPins);
   regions.addEventListener("change", centerRegion);
   centerRegion();
 }
