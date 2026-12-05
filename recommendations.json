@@ -46,10 +46,10 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Small, scattered breakers are visible offshore with light whitewater lines and generally mild chop; the inside looks mostly smooth, making it better for beginner whitewater practice than for more experienced surf.",
+      "explanation": "Small, spread-out breaking lines with light whitewater and generally calm-looking water; some minor chop is visible, but the surf appears limited for bigger-wave riding.",
       "source": "openai",
-      "capturedAt": "2026-12-05T17:34:18+00:00",
-      "analysedAt": "2026-12-05T17:45:45.707662+00:00",
+      "capturedAt": "2026-12-05T18:21:47+00:00",
+      "analysedAt": "2026-12-05T18:23:13.721014+00:00",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
