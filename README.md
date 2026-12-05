@@ -24,9 +24,9 @@ python3 -m http.server 8000
 
 Open [the local demo](http://localhost:8000). If there is already a clip waiting in the incoming folder, start with the processor. It accepts MP4s named `BEACH-ID_YYYYMMDDTHHMMSSZ.mp4` using the actual UTC capture time. The processor writes a same-stem `.txt` containing a readable JSON assessment, saves the middle frame as a same-stem JPEG, updates the map data, then moves the original MP4 alongside both files. The default is up to three clips per run. Use `--limit 1` for a single paid trial. Run one processor at a time and use either desktop sync or the API workflow for a given folder pair.
 
-## California cameras
+## Webcam sources
 
-The December slots at 17:13, 20:13 and 23:13 UK time correspond to 09:13, 12:13 and 15:13 Pacific time. The last slot is intended for the UK evening while California still has daylight.
+Cornwall capture runs at 09:13, 12:13 and 15:13 UTC. California capture runs at 17:13, 20:13 and 23:13 UTC. The map opens on Cornwall in daylight and on California after sunset or before sunrise in Cornwall. It estimates sunrise and sunset at Fistral using the [NOAA solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF).
 
 | Beach ID | Source | Capture |
 | --- | --- | --- |
@@ -34,8 +34,13 @@ The December slots at 17:13, 20:13 and 23:13 UK time correspond to 09:13, 12:13 
 | `san-elijo` | [WebCOOS San Elijo State Beach camera](https://webcoos.org/cameras/san_elijo/) | Direct live HLS from the lifeguard tower with a close view of breaking waves. |
 | `stinson` | [WebCOOS Stinson Beach northwest camera](https://webcoos.org/cameras/stinson/) | Direct live HLS looking along the beach and across the surf zone. |
 | `santa-cruz-main` | [WebCOOS Santa Cruz Wharf camera](https://webcoos.org/cameras/santacruzwharf) | Direct live HLS looking toward Main Beach and the Boardwalk. |
+| `capitola` | [WebCOOS Capitola Wharf camera](https://webcoos.org/cameras/capitola_wharf/) | Direct live HLS looking across the shore break. |
+| `carpinteria` | [WebCOOS Carpinteria State Beach camera](https://webcoos.org/cameras/carpinteria/) | Direct live HLS with a view of waves breaking along the coast. |
+| `crescent-beach` | [WebCOOS Crescent City camera](https://webcoos.org/cameras/crescent_city/) | Direct live HLS looking across Crescent Beach. |
 | `cowells` | [USGS Santa Cruz CoastCams](https://www.usgs.gov/centers/pcmsc/science/using-video-imagery-study-coastal-change-santa-cruz-beaches) | Public imagery. Clip capture needs a working video feed. |
-| `fistral` | [Seaspray Cafe via Aspects Holidays](https://www.aspects-holidays.co.uk/webcams/newquay) | Uses the public webcam player. Retained for a like-for-like Cornwall comparison in daylight. |
+| `fistral` | [Seaspray Cafe via Aspects Holidays](https://www.aspects-holidays.co.uk/webcams/newquay) | Uses the public webcam player. |
+| `porthmeor` | [Aspects Holidays Porthmeor webcam](https://www.aspects-holidays.co.uk/st-ives-porthmeor-webcam) | Public webcam player overlooking the beach at St Ives. |
+| `polzeath` | [Polzeath Beach House webcam](https://polzeathbeachhouse.co.uk/webcam/) | Direct live HLS across Hayle Bay. |
 
 For another camera, set `CAMERA_URL` to a direct HTTPS video URL for the selected beach. This also overrides a built-in feed.
 
@@ -48,18 +53,19 @@ Push to your OpenAI demo repository and select **GitHub Actions** under **Settin
 | Variable | `DRIVE_INCOMING_FOLDER_ID` | ID of `openai-surf-demo` |
 | Variable | `DRIVE_PROCESSED_FOLDER_ID` | ID of `openai-surf-proc` |
 | Variable | `BEACH_ID` | Default capture beach and the beach to which a scheduled `CAMERA_URL` override applies |
-| Variable | `CAPTURE_BEACHES` | Up to four space-separated IDs for each scheduled slot, e.g. `la-jolla-shores san-elijo stinson santa-cruz-main` |
+| Variable | `CAPTURE_BEACHES` | Space-separated California IDs for the three evening slots, up to ten |
+| Variable | `UK_CAPTURE_BEACHES` | Space-separated Cornwall IDs for the three daytime slots, up to ten |
 | Secret | `DRIVE_CLIENT_ID` | Google OAuth client ID |
 | Secret | `DRIVE_CLIENT_SECRET` | Google OAuth client secret |
 | Secret | `DRIVE_REFRESH_TOKEN` | Offline refresh token with access to both folders and their clips |
 | Secret | `OPENAI_API_KEY` | OpenAI project API key |
 | Variable | `OPENAI_MODEL` | Optional vision model that supports structured output. Defaults to `gpt-5.4-mini`. |
 | Secret | `CAMERA_URL` | Optional direct HTTPS stream override for the selected beach |
-| Variable | `CAPTURE_ENABLED` | Set `true` to enable the three daily capture slots, in UTC |
+| Variable | `CAPTURE_ENABLED` | Set `true` to enable both regions’ three daily capture slots |
 
 Enable the Google Drive API for the OAuth client. With `drive.file`, grant the app access to both folders and upload clips using the same OAuth app so they are visible to the processor. Files dropped in via other clients also need to be accessible to the OAuth app. [Google Drive scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth)
 
-Under **Actions → Publish First Break**, choose **deploy** to publish the site, **process** to assess clips already in Drive, or **capture-and-process** to capture fresh clips first. Enter a beach ID to run a single camera, or leave it blank to run the configured list. Actions saves each assessment and its JPEG to Drive, commits the latest site data and frames, and then moves the clip. A retry can reuse an existing assessment linked to the source file ID. Older clips get text assessments without replacing newer map data. The Pages artifact contains the static site, the latest public assessment data and a single frame per assessed beach.
+Under **Actions → Publish First Break**, choose **deploy** to publish the site, **process** to assess clips already in Drive, or **capture-and-process** to capture fresh clips first. Enter a beach ID to run a single camera, or leave it blank to run the configured California list. Actions saves each assessment and its JPEG to Drive, commits the latest site data and frames, and then moves the clip. A retry can reuse an existing assessment linked to the source file ID. Older clips get text assessments without replacing newer map data. The Pages artifact contains the static site, the latest public assessment data and a single frame per assessed beach.
 
 ## Compare cost and setup
 

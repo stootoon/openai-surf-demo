@@ -37,6 +37,32 @@
       "analysedAt": "2026-12-02T10:16:00Z"
     },
     {
+      "id": "porthmeor",
+      "name": "Porthmeor Beach",
+      "region": "Cornwall",
+      "coordinates": [
+        50.2157,
+        -5.4816
+      ],
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "An assessment will appear when the first clip is processed.",
+      "source": "pending"
+    },
+    {
+      "id": "polzeath",
+      "name": "Polzeath Beach",
+      "region": "Cornwall",
+      "coordinates": [
+        50.5737,
+        -4.9189
+      ],
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "An assessment will appear when the first clip is processed.",
+      "source": "pending"
+    },
+    {
       "id": "la-jolla-shores",
       "name": "La Jolla Shores",
       "region": "California",
@@ -132,6 +158,45 @@
         "advanced": "insufficient_evidence"
       },
       "frame": "frames/santa-cruz-main_20261205T184023Z.jpg"
+    },
+    {
+      "id": "capitola",
+      "name": "Capitola Beach",
+      "region": "California",
+      "coordinates": [
+        36.9717,
+        -121.9515
+      ],
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "An assessment will appear when the first clip is processed.",
+      "source": "pending"
+    },
+    {
+      "id": "carpinteria",
+      "name": "Carpinteria State Beach",
+      "region": "California",
+      "coordinates": [
+        34.389,
+        -119.518
+      ],
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "An assessment will appear when the first clip is processed.",
+      "source": "pending"
+    },
+    {
+      "id": "crescent-beach",
+      "name": "Crescent Beach",
+      "region": "California",
+      "coordinates": [
+        41.745,
+        -124.18
+      ],
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "An assessment will appear when the first clip is processed.",
+      "source": "pending"
     }
   ]
 }

@@ -20,6 +20,14 @@ CAMERAS = {
     "santa-cruz-main": "https://stage-ams.srv.axds.co/stream/adaptive/cencoos/santacruzwharf/hls.m3u8",
     "san-elijo": "https://stage-ams.srv.axds.co/stream/adaptive/sccoos/san_elijo/hls.m3u8",
     "stinson": "https://stage-ams.srv.axds.co/stream/adaptive/cencoos/stinson/hls.m3u8",
+    "capitola": "https://stage-ams.srv.axds.co/stream/adaptive/cencoos/capitola_wharf/hls.m3u8",
+    "carpinteria": "https://stage-ams.srv.axds.co/stream/adaptive/sccoos/carpinteria/hls.m3u8",
+    "crescent-beach": "https://stage-ams.srv.axds.co/stream/adaptive/cencoos/crescent_city/hls.m3u8",
+    "polzeath": "https://camsecure.uk/HLS/atlantichouse.m3u8",
+}
+OZOLIO_CAMERAS = {
+    "fistral": ("CID_UUEL0000164B", "https://www.aspects-holidays.co.uk/webcams/newquay"),
+    "porthmeor": ("CID_RPRZ0000098A", "https://www.aspects-holidays.co.uk/st-ives-porthmeor-webcam"),
 }
 
 
@@ -57,20 +65,21 @@ def request_json(url, **kwargs):
     return json.loads(request(url, **kwargs))
 
 
-def fistral_stream():
-    """Open the public Seaspray Cafe player session and return its HLS URL."""
+def ozolio_stream(beach):
+    """Open the public webcam player session and return its HLS URL."""
+    camera_id, page = OZOLIO_CAMERAS[beach]
     endpoint = "https://relay.ozolio.com/ses.api?"
     session = request_json(endpoint + urlencode({
         "cmd": "init",
-        "oid": "CID_UUEL0000164B",
+        "oid": camera_id,
         "ver": 5,
         "channel": "",
         "control": 0,
-        "document": "https://www.aspects-holidays.co.uk/webcams/newquay",
+        "document": page,
     }))
     output = next((item for item in session.get("outputs", []) if "M3U8" in item["formats"]), None)
     if not output:
-        raise SystemExit("The Fistral webcam did not offer a live HLS stream")
+        raise SystemExit("The webcam did not offer a live HLS stream")
     playback = request_json(endpoint + urlencode({
         "cmd": "open",
         "oid": session["session"]["id"],
@@ -81,7 +90,7 @@ def fistral_stream():
     }))
     output = playback.get("output", {})
     if output.get("state") != "Active" or output.get("format") != "M3U8":
-        raise SystemExit("The Fistral webcam stream is unavailable")
+        raise SystemExit("The webcam stream is unavailable")
     return output["source"]
 
 
@@ -181,8 +190,8 @@ def main():
         return
 
     feed = os.getenv("CAMERA_URL") or CAMERAS.get(args.beach)
-    if not feed and args.beach == "fistral":
-        feed = fistral_stream()
+    if not feed and args.beach in OZOLIO_CAMERAS:
+        feed = ozolio_stream(args.beach)
     if not feed:
         parser.error("set CAMERA_URL to a direct public HTTPS video source")
     source = urlsplit(feed)
