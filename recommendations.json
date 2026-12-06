@@ -31,10 +31,18 @@
         50.4186,
         -5.1004
       ],
-      "suitability": "unfavourable",
-      "recommendation": "Look for gentler waves elsewhere",
-      "explanation": "This sample shows steep waves breaking quickly across much of the visible beach. The pattern would offer fewer opportunities for gentle whitewater practice.",
-      "analysedAt": "2026-12-02T10:16:00Z"
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "Small, orderly breakers are visible offshore with limited whitewater and light chop; the scene looks more suited to basic whitewater practice than to stronger wave riding.",
+      "analysedAt": "2026-12-06T09:18:16.501184+00:00",
+      "source": "openai",
+      "capturedAt": "2026-12-06T09:17:58+00:00",
+      "skillLevels": {
+        "beginner": "favourable",
+        "intermediate": "mixed",
+        "advanced": "unfavourable"
+      },
+      "frame": "frames/fistral_20261206T091758Z.jpg"
     },
     {
       "id": "porthmeor",
@@ -44,10 +52,18 @@
         50.2157,
         -5.4816
       ],
-      "suitability": "insufficient_evidence",
-      "recommendation": "Awaiting a clip",
-      "explanation": "An assessment will appear when the first clip is processed.",
-      "source": "pending"
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "Small, gentle-looking breakers with patchy whitewater around the reef and some visible chop; the surf appears more suitable for whitewater practice than for demanding rides.",
+      "source": "openai",
+      "capturedAt": "2026-12-06T09:18:04+00:00",
+      "analysedAt": "2026-12-06T09:18:20.734924+00:00",
+      "skillLevels": {
+        "beginner": "favourable",
+        "intermediate": "mixed",
+        "advanced": "mixed"
+      },
+      "frame": "frames/porthmeor_20261206T091804Z.jpg"
     },
     {
       "id": "polzeath",
@@ -57,10 +73,18 @@
         50.5737,
         -4.9189
       ],
-      "suitability": "insufficient_evidence",
-      "recommendation": "Awaiting a clip",
-      "explanation": "An assessment will appear when the first clip is processed.",
-      "source": "pending"
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "Visible surf is mostly small, orderly lines with limited whitewater and a few low breakers, plus some light chop on the water surface. The scene looks more suitable for beginner whitewater practice and relaxed intermediate surfing than for advanced surfers seeking stronger or more varied conditions.",
+      "source": "openai",
+      "capturedAt": "2026-12-06T09:18:08+00:00",
+      "analysedAt": "2026-12-06T09:18:25.269121+00:00",
+      "skillLevels": {
+        "beginner": "favourable",
+        "intermediate": "favourable",
+        "advanced": "mixed"
+      },
+      "frame": "frames/polzeath_20261206T091808Z.jpg"
     },
     {
       "id": "la-jolla-shores",
