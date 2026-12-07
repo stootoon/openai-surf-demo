@@ -37,6 +37,7 @@ Cornwall capture runs at 09:13, 12:13 and 15:13 UTC. California capture runs at 
 | `capitola` | [WebCOOS Capitola Wharf camera](https://webcoos.org/cameras/capitola_wharf/) | Direct live HLS looking across the shore break. |
 | `carpinteria` | [WebCOOS Carpinteria State Beach camera](https://webcoos.org/cameras/carpinteria/) | Direct live HLS with a view of waves breaking along the coast. |
 | `crescent-beach` | [WebCOOS Crescent City camera](https://webcoos.org/cameras/crescent_city/) | Direct live HLS looking across Crescent Beach. |
+| `manhattan-beach` | [El Porto on YouTube](https://www.youtube.com/watch?v=tBEIYdw1HeM) | The capture script uses yt-dlp to resolve live video. Install yt-dlp for local capture. |
 | `cowells` | [USGS Santa Cruz CoastCams](https://www.usgs.gov/centers/pcmsc/science/using-video-imagery-study-coastal-change-santa-cruz-beaches) | Public imagery. Clip capture needs a working video feed. |
 | `fistral` | [Seaspray Cafe via Aspects Holidays](https://www.aspects-holidays.co.uk/webcams/newquay) | Uses the public webcam player. |
 | `porthmeor` | [Aspects Holidays Porthmeor webcam](https://www.aspects-holidays.co.uk/st-ives-porthmeor-webcam) | Public webcam player overlooking the beach at St Ives. |

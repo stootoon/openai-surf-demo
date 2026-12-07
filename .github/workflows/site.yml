@@ -73,6 +73,16 @@ jobs:
           fi
           failed=0
           for beach in "${beaches[@]}"; do
+            if [[ "$beach" == "manhattan-beach" ]]; then
+              if python3 -m venv "$RUNNER_TEMP/surf-youtube" &&
+                  "$RUNNER_TEMP/surf-youtube/bin/python" -m pip install --quiet yt-dlp==2026.12.06; then
+                export PATH="$RUNNER_TEMP/surf-youtube/bin:$PATH"
+              else
+                echo "Could not install the YouTube capture dependency."
+                failed=1
+                continue
+              fi
+            fi
             camera_url=
             if [[ "$beach" == "$DEFAULT_BEACH" || -n "$REQUESTED_BEACH" ]]; then
               camera_url="$CAMERA_URL"

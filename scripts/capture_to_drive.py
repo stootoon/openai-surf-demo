@@ -192,6 +192,21 @@ def main():
     feed = os.getenv("CAMERA_URL") or CAMERAS.get(args.beach)
     if not feed and args.beach in OZOLIO_CAMERAS:
         feed = ozolio_stream(args.beach)
+    if not feed and args.beach == "manhattan-beach":
+        webcam = next(item["webcamUrl"] for item in data["beaches"] if item["id"] == args.beach)
+        try:
+            feed = subprocess.check_output([
+                "yt-dlp", "--ignore-config", "--no-playlist", "--match-filters", "is_live",
+                "--socket-timeout", "10", "--get-url", "--format",
+                "bestvideo[protocol^=m3u8][height<=720]/best[protocol^=m3u8][height<=720]",
+                webcam,
+            ], text=True, timeout=45, stderr=subprocess.DEVNULL).strip()
+        except FileNotFoundError:
+            parser.error("Install yt-dlp to capture the Manhattan Beach YouTube livestream")
+        except subprocess.SubprocessError:
+            parser.exit(1, "Could not resolve the Manhattan Beach YouTube livestream.\n")
+        if not feed or "\n" in feed:
+            parser.exit(1, "The Manhattan Beach YouTube camera did not provide a live video stream.\n")
     if not feed:
         parser.error("set CAMERA_URL to a direct public HTTPS video source")
     source = urlsplit(feed)
