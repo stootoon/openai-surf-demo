@@ -254,11 +254,19 @@
         33.9028,
         -118.4209
       ],
-      "suitability": "insufficient_evidence",
-      "recommendation": "Awaiting a clip",
-      "explanation": "The El Porto webcam overlooks the surf at the north end of Manhattan Beach.",
-      "source": "pending",
-      "webcamUrl": "https://www.youtube.com/watch?v=tBEIYdw1HeM"
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "Small, visible breaking lines with light whitewater and generally clean, low-chop surface conditions are present across the frames.",
+      "source": "openai",
+      "webcamUrl": "https://www.youtube.com/watch?v=tBEIYdw1HeM",
+      "capturedAt": "2026-12-07T20:47:47+00:00",
+      "analysedAt": "2026-12-07T20:49:50.785989+00:00",
+      "skillLevels": {
+        "beginner": "favourable",
+        "intermediate": "favourable",
+        "advanced": "favourable"
+      },
+      "frame": "frames/manhattan-beach_20261207T204747Z.jpg"
     }
   ]
 }
