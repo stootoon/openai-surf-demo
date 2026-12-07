@@ -245,6 +245,20 @@
         "advanced": "mixed"
       },
       "frame": "frames/crescent-beach_20261207T202430Z.jpg"
+    },
+    {
+      "id": "manhattan-beach",
+      "name": "Manhattan Beach · El Porto",
+      "region": "California",
+      "coordinates": [
+        33.9028,
+        -118.4209
+      ],
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "The El Porto webcam overlooks the surf at the north end of Manhattan Beach.",
+      "source": "pending",
+      "webcamUrl": "https://www.youtube.com/watch?v=tBEIYdw1HeM"
     }
   ]
 }

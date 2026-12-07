@@ -52,6 +52,13 @@ function selectBeach(beach, openPopup = true) {
     element("p", beach.explanation),
     timestamp,
   );
+  if (beach.webcamUrl) {
+    const webcam = element("a", "Watch webcam");
+    webcam.href = beach.webcamUrl;
+    const linkRow = element("p", "");
+    linkRow.append(webcam);
+    timestamp.before(linkRow);
+  }
   if (beach.frame) {
     const image = document.createElement("img");
     image.className = "capture-frame";
