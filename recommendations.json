@@ -33,16 +33,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible small breakers over the reef and along the right-hand shore, with scattered whitewater lines and light chop; otherwise the water looks relatively calm and orderly in the sampled frames.",
-      "analysedAt": "2026-12-07T15:18:42.942984+00:00",
+      "explanation": "Visible surf is small and mainly a gentle, shore-parallel line of breakers with limited whitewater and little chop; the scene suggests mild whitewater practice conditions, while the other skill levels are not clearly supported by the visible evidence.",
+      "analysedAt": "2026-12-08T09:20:34.639411+00:00",
       "source": "openai",
-      "capturedAt": "2026-12-07T15:18:23+00:00",
+      "capturedAt": "2026-12-08T09:20:15+00:00",
       "skillLevels": {
         "beginner": "favourable",
-        "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "intermediate": "insufficient_evidence",
+        "advanced": "insufficient_evidence"
       },
-      "frame": "frames/fistral_20261207T151823Z.jpg"
+      "frame": "frames/fistral_20261208T092015Z.jpg"
     },
     {
       "id": "porthmeor",
@@ -54,16 +54,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Small, gentle shorebreak with thin whitewater along the sand and very little visible chop; the rest of the bay looks calm and mostly unbroken.",
+      "explanation": "Visible surf is very small and mostly gentle, with limited whitewater near the right-side rocks and otherwise calm, low-chop water.",
       "source": "openai",
-      "capturedAt": "2026-12-07T15:18:31+00:00",
-      "analysedAt": "2026-12-07T15:18:47.594656+00:00",
+      "capturedAt": "2026-12-08T09:20:21+00:00",
+      "analysedAt": "2026-12-08T09:20:39.350983+00:00",
       "skillLevels": {
         "beginner": "favourable",
-        "intermediate": "unfavourable",
-        "advanced": "unfavourable"
+        "intermediate": "favourable",
+        "advanced": "mixed"
       },
-      "frame": "frames/porthmeor_20261207T151831Z.jpg"
+      "frame": "frames/porthmeor_20261208T092021Z.jpg"
     },
     {
       "id": "polzeath",
@@ -73,18 +73,18 @@
         50.5737,
         -4.9189
       ],
-      "suitability": "mixed",
-      "recommendation": "Conditions look mixed",
-      "explanation": "Small visible whitewater appears near the right-hand shoreline and some minor chop is visible, while most of the bay looks flat and calm with no clear breaking surf elsewhere.",
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "A mostly calm bay with small visible breaking lines and limited whitewater near the shore, plus light surface chop. Looks suitable for beginner whitewater practice, only moderately interesting for intermediate surfers, and not very favorable for advanced surfing.",
       "source": "openai",
-      "capturedAt": "2026-12-07T15:18:35+00:00",
-      "analysedAt": "2026-12-07T15:18:52.775054+00:00",
+      "capturedAt": "2026-12-08T09:20:26+00:00",
+      "analysedAt": "2026-12-08T09:20:44.604343+00:00",
       "skillLevels": {
-        "beginner": "mixed",
-        "intermediate": "unfavourable",
+        "beginner": "favourable",
+        "intermediate": "mixed",
         "advanced": "unfavourable"
       },
-      "frame": "frames/polzeath_20261207T151835Z.jpg"
+      "frame": "frames/polzeath_20261208T092026Z.jpg"
     },
     {
       "id": "la-jolla-shores",
