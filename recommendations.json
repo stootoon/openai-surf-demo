@@ -126,19 +126,6 @@
       "frame": "frames/stinson_20261210T210313Z.jpg"
     },
     {
-      "id": "cowells",
-      "name": "Cowells Beach",
-      "region": "California",
-      "coordinates": [
-        36.962,
-        -122.026
-      ],
-      "suitability": "insufficient_evidence",
-      "recommendation": "Awaiting a clip",
-      "explanation": "An assessment will appear when the first clip is processed.",
-      "source": "pending"
-    },
-    {
       "id": "santa-cruz-main",
       "name": "Santa Cruz Main Beach",
       "region": "California",
