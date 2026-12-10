@@ -1,30 +1,6 @@
 {
   "beaches": [
     {
-      "id": "gwithian",
-      "name": "Gwithian",
-      "coordinates": [
-        50.2221,
-        -5.3976
-      ],
-      "suitability": "favourable",
-      "recommendation": "Gentle whitewater for practice",
-      "explanation": "In this sample, small waves break in fairly even lines and leave a broad stretch of whitewater. That wave pattern could suit a beginner practising straight-line rides.",
-      "analysedAt": "2026-12-02T10:00:00Z"
-    },
-    {
-      "id": "perranporth",
-      "name": "Perranporth",
-      "coordinates": [
-        50.3491,
-        -5.1557
-      ],
-      "suitability": "mixed",
-      "recommendation": "Wait for a more settled spell",
-      "explanation": "The sample shows a mix of small and larger breakers, with choppy water between sets. That would make picking a predictable practice wave harder.",
-      "analysedAt": "2026-12-02T10:08:00Z"
-    },
-    {
       "id": "fistral",
       "name": "Fistral",
       "coordinates": [

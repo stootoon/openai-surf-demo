@@ -203,7 +203,12 @@ function cornwallIsDark(now = new Date()) {
 async function loadRecommendations() {
   const response = await fetch("./recommendations.json", { cache: "no-cache" });
   if (!response.ok) throw new Error(`Recommendations returned HTTP ${response.status}`);
-  const { beaches } = await response.json();
+  const reports = await response.json();
+  const cutoff = Date.now() - 24 * 60 * 60 * 1000;
+  const beaches = reports.beaches.filter((beach) =>
+    beach.region === "California" ||
+    (beach.source === "openai" && Date.parse(beach.capturedAt) >= cutoff)
+  );
   if (!beaches.length) throw new Error("No beach recommendations available");
 
   const regions = document.querySelector("#region");
