@@ -94,12 +94,25 @@ def ozolio_stream(beach):
     return output["source"]
 
 
-def capture(feed, clip):
+def input_options(feed):
     host = urlsplit(feed).hostname or ""
-    hls_options = ["-live_start_index", "0"] if host.endswith(".ipcamlive.com") else []
+    return ["-live_start_index", "0"] if host.endswith(".ipcamlive.com") else []
+
+
+def check_camera(feed):
+    """Confirm that the source offers a readable video stream before recording."""
+    streams = subprocess.check_output([
+        "ffprobe", "-v", "error", *input_options(feed), "-select_streams", "v:0",
+        "-show_entries", "stream=codec_type", "-of", "csv=p=0", feed,
+    ], text=True, timeout=15, stderr=subprocess.DEVNULL)
+    if "video" not in streams.split():
+        raise ValueError("The source did not offer a video stream.")
+
+
+def capture(feed, clip):
     subprocess.run([
         "ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error",
-        *hls_options, "-i", feed, "-map", "0:v:0", "-an", "-t", "5",
+        *input_options(feed), "-i", feed, "-map", "0:v:0", "-an", "-t", "5",
         "-vf", "scale=-2:'min(540,ih)'", "-c:v", "libx264", "-pix_fmt", "yuv420p",
         "-maxrate", "3M", "-bufsize", "3M", "-movflags", "+faststart", str(clip),
     ], check=True, timeout=55, stderr=subprocess.DEVNULL)
@@ -165,12 +178,40 @@ def copy_clip(clip, output_dir):
     print(f"Saved {destination}")
 
 
+class CameraUnavailable(Exception):
+    pass
+
+
+def resolve_feed(beach, data):
+    feed = os.getenv("CAMERA_URL") or CAMERAS.get(beach)
+    if not feed and beach in OZOLIO_CAMERAS:
+        try:
+            feed = ozolio_stream(beach)
+        except (SystemExit, OSError, ValueError) as error:
+            raise CameraUnavailable("Could not open the Ozolio webcam.") from error
+    if not feed and beach == "manhattan-beach":
+        webcam = next(item["webcamUrl"] for item in data["beaches"] if item["id"] == beach)
+        try:
+            feed = subprocess.check_output([
+                "yt-dlp", "--ignore-config", "--no-playlist", "--match-filters", "is_live",
+                "--socket-timeout", "10", "--get-url", "--format",
+                "bestvideo[protocol^=m3u8][height<=720]/best[protocol^=m3u8][height<=720]",
+                webcam,
+            ], text=True, timeout=45, stderr=subprocess.DEVNULL).strip()
+        except subprocess.SubprocessError as error:
+            raise CameraUnavailable("Could not resolve the YouTube livestream.") from error
+        if not feed or "\n" in feed:
+            raise CameraUnavailable("YouTube did not provide a live video stream.")
+    return feed
+
+
 def main():
     data_file = Path(__file__).resolve().parents[1] / "recommendations.json"
     data = json.loads(data_file.read_text(encoding="utf-8"))
     beaches = [item["id"] for item in data["beaches"]]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--beach", choices=beaches, default=os.getenv("BEACH_ID"))
+    parser.add_argument("--skip-offline", action="store_true", help="Skip cameras that fail the availability check")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--output-dir", type=Path, help="Save to an existing local or Google Drive-synced folder")
     mode.add_argument("--upload", action="store_true", help="Upload directly to Drive using OAuth")
@@ -189,24 +230,18 @@ def main():
         print("Skipping a delayed run outside its scheduled UTC hour.")
         return
 
-    feed = os.getenv("CAMERA_URL") or CAMERAS.get(args.beach)
-    if not feed and args.beach in OZOLIO_CAMERAS:
-        feed = ozolio_stream(args.beach)
-    if not feed and args.beach == "manhattan-beach":
-        webcam = next(item["webcamUrl"] for item in data["beaches"] if item["id"] == args.beach)
-        try:
-            feed = subprocess.check_output([
-                "yt-dlp", "--ignore-config", "--no-playlist", "--match-filters", "is_live",
-                "--socket-timeout", "10", "--get-url", "--format",
-                "bestvideo[protocol^=m3u8][height<=720]/best[protocol^=m3u8][height<=720]",
-                webcam,
-            ], text=True, timeout=45, stderr=subprocess.DEVNULL).strip()
-        except FileNotFoundError:
-            parser.error("Install yt-dlp to capture the Manhattan Beach YouTube livestream")
-        except subprocess.SubprocessError:
-            parser.exit(1, "Could not resolve the Manhattan Beach YouTube livestream.\n")
-        if not feed or "\n" in feed:
-            parser.exit(1, "The Manhattan Beach YouTube camera did not provide a live video stream.\n")
+    def unavailable(reason):
+        if args.skip_offline:
+            print(f"Skipping {args.beach}: {reason}")
+            return
+        parser.exit(1, f"Camera unavailable for {args.beach}: {reason}\n")
+
+    try:
+        feed = resolve_feed(args.beach, data)
+    except CameraUnavailable as error:
+        return unavailable(str(error))
+    except FileNotFoundError:
+        parser.error("Install yt-dlp to capture the Manhattan Beach YouTube livestream")
     if not feed:
         parser.error("set CAMERA_URL to a direct public HTTPS video source")
     source = urlsplit(feed)
@@ -226,6 +261,13 @@ def main():
         if slot and already_uploaded(token, slot):
             print("This scheduled capture is already in Drive.")
             return
+
+    try:
+        check_camera(feed)
+    except FileNotFoundError:
+        parser.exit(1, "Install FFmpeg and ensure ffprobe is on PATH.\n")
+    except (subprocess.SubprocessError, ValueError):
+        return unavailable("The video feed failed its availability check.")
 
     filename = f"{args.beach}_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.mp4"
     with TemporaryDirectory() as directory:

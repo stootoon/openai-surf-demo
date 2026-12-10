@@ -26,6 +26,8 @@ Open [the local demo](http://localhost:8000). If there is already a clip waiting
 
 ## Webcam sources
 
+Each scheduled run checks for a readable video stream before recording. It skips unavailable cameras and keeps their last published reports. A manual capture for a single beach reports a failed availability check as an error.
+
 Cornwall capture runs at 09:13, 12:13 and 15:13 UTC. California capture runs at 17:13, 20:13 and 23:13 UTC. The map opens on Cornwall in daylight and on California after sunset or before sunrise in Cornwall. It estimates sunrise and sunset at Fistral using the [NOAA solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF).
 
 | Beach ID | Source | Capture |

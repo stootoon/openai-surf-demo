@@ -72,6 +72,10 @@ jobs:
             exit 1
           fi
           failed=0
+          capture_options=(--upload)
+          if [[ -z "$REQUESTED_BEACH" ]]; then
+            capture_options+=(--skip-offline)
+          fi
           for beach in "${beaches[@]}"; do
             if [[ "$beach" == "manhattan-beach" ]]; then
               if python3 -m venv "$RUNNER_TEMP/surf-youtube" &&
@@ -87,7 +91,7 @@ jobs:
             if [[ "$beach" == "$DEFAULT_BEACH" || -n "$REQUESTED_BEACH" ]]; then
               camera_url="$CAMERA_URL"
             fi
-            if ! CAMERA_URL="$camera_url" python3 scripts/capture_to_drive.py --beach "$beach" --upload; then
+            if ! CAMERA_URL="$camera_url" python3 scripts/capture_to_drive.py --beach "$beach" "${capture_options[@]}"; then
               echo "Capture failed for $beach."
               failed=1
             fi
