@@ -28,7 +28,7 @@ Open [the local demo](http://localhost:8000). If there is already a clip waiting
 
 Each scheduled run checks for a readable video stream before recording. It skips unavailable cameras and keeps their last published reports. A manual capture for a single beach reports a failed availability check as an error.
 
-Cornwall capture runs at 09:13, 12:13 and 15:13 UTC. California capture runs at 17:13, 20:13 and 23:13 UTC. The map opens on Cornwall in daylight and on California after sunset or before sunrise in Cornwall. It estimates sunrise and sunset at Fistral using the [NOAA solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF).
+Cornwall capture runs hourly from 09:13 through 15:13 UTC. California capture runs hourly from 17:13 through 23:13 UTC. The map opens on Cornwall in daylight and on California after sunset or before sunrise in Cornwall. It estimates sunrise and sunset at Fistral using the [NOAA solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF).
 
 | Beach ID | Source | Capture |
 | --- | --- | --- |
@@ -56,15 +56,15 @@ Push to your OpenAI demo repository and select **GitHub Actions** under **Settin
 | Variable | `DRIVE_INCOMING_FOLDER_ID` | ID of `openai-surf-demo` |
 | Variable | `DRIVE_PROCESSED_FOLDER_ID` | ID of `openai-surf-proc` |
 | Variable | `BEACH_ID` | Default capture beach and the beach to which a scheduled `CAMERA_URL` override applies |
-| Variable | `CAPTURE_BEACHES` | Space-separated California IDs for the three evening slots, up to ten |
-| Variable | `UK_CAPTURE_BEACHES` | Space-separated Cornwall IDs for the three daytime slots, up to ten |
+| Variable | `CAPTURE_BEACHES` | Space-separated California IDs for the hourly California slots, up to ten |
+| Variable | `UK_CAPTURE_BEACHES` | Space-separated Cornwall IDs for the hourly Cornwall slots, up to ten |
 | Secret | `DRIVE_CLIENT_ID` | Google OAuth client ID |
 | Secret | `DRIVE_CLIENT_SECRET` | Google OAuth client secret |
 | Secret | `DRIVE_REFRESH_TOKEN` | Offline refresh token with access to both folders and their clips |
 | Secret | `OPENAI_API_KEY` | OpenAI project API key |
 | Variable | `OPENAI_MODEL` | Optional vision model that supports structured output. Defaults to `gpt-5.4-mini`. |
 | Secret | `CAMERA_URL` | Optional direct HTTPS stream override for the selected beach |
-| Variable | `CAPTURE_ENABLED` | Set `true` to enable both regions’ three daily capture slots |
+| Variable | `CAPTURE_ENABLED` | Set `true` to enable both regions’ hourly capture windows |
 
 Enable the Google Drive API for the OAuth client. With `drive.file`, grant the app access to both folders and upload clips using the same OAuth app so they are visible to the processor. Files dropped in via other clients also need to be accessible to the OAuth app. [Google Drive scopes](https://developers.google.com/workspace/drive/api/guides/api-specific-auth)
 

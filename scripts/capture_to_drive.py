@@ -226,9 +226,11 @@ def main():
         parser.error("--output-dir must be an existing folder")
 
     now = datetime.now(timezone.utc)
-    if schedule and now.hour != int(schedule.split()[1]):
-        print("Skipping a delayed run outside its scheduled UTC hour.")
-        return
+    if schedule:
+        first_hour, _, last_hour = schedule.split()[1].partition("-")
+        if not int(first_hour) <= now.hour <= int(last_hour or first_hour):
+            print("Skipping a delayed run outside its capture window.")
+            return
 
     def unavailable(reason):
         if args.skip_offline:
