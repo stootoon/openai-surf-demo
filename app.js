@@ -206,12 +206,20 @@ async function loadRecommendations() {
   const reports = await response.json();
   const cutoff = Date.now() - 24 * 60 * 60 * 1000;
   const beaches = reports.beaches.filter((beach) =>
-    beach.region === "California" ||
-    (beach.source === "openai" && Date.parse(beach.capturedAt) >= cutoff)
+    beach.source === "openai" && Date.parse(beach.capturedAt) >= cutoff
   );
-  if (!beaches.length) throw new Error("No beach recommendations available");
-
   const regions = document.querySelector("#region");
+  const dataStatus = document.querySelector("#data-status");
+  if (!beaches.length) {
+    dataStatus.textContent = "No recent reports";
+    regions.disabled = true;
+    document.querySelector("#map").hidden = true;
+    showMapMessage("No webcam reports from the past 24 hours.");
+    detail.replaceChildren();
+    return;
+  }
+  dataStatus.textContent = "OpenAI clip analyses";
+
   const availableRegions = new Set(beaches.map((beach) => beach.region || "Cornwall"));
   for (const region of availableRegions) {
     regions.append(new Option(region, region));
@@ -221,13 +229,7 @@ async function loadRecommendations() {
   regions.addEventListener("change", () => {
     const visible = beaches.filter((beach) => (beach.region || "Cornwall") === regions.value);
     for (const beach of beaches) buttons.get(beach.id).parentElement.hidden = !visible.includes(beach);
-    const sources = new Set(visible.map((beach) => beach.source || "mock"));
-    const labels = [];
-    if (sources.has("openai")) labels.push("OpenAI clip analyses");
-    if (sources.has("mock")) labels.push("Mock data");
-    if (sources.has("pending")) labels.push("Awaiting clips");
-    document.querySelector("#data-status").textContent = labels.join(" · ");
-    selectBeach(visible.find((beach) => beach.source === "openai") || visible[0], false);
+    selectBeach(visible[0], false);
   });
 
   for (const beach of beaches) {

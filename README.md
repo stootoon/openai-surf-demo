@@ -1,6 +1,6 @@
 # First Break with OpenAI
 
-A GitHub Pages surf demo for Cornwall and California. The map shows the latest assessment for each beach and labels mock data and beaches awaiting a clip. Beginner suitability determines the marker colour. The details show ratings for all three skill levels and a frame from the assessed clip when available. These experimental ratings describe visible surf conditions and are not safety assessments.
+A GitHub Pages surf demo for Cornwall and California. The map shows webcam assessments from the past 24 hours. Beginner suitability determines the marker colour. The details show ratings for all three skill levels and a frame from the assessed clip when available. These experimental ratings describe visible surf conditions and are not safety assessments.
 
 ## Try one clip locally
 
@@ -26,7 +26,7 @@ Open [the local demo](http://localhost:8000). If there is already a clip waiting
 
 ## Webcam sources
 
-Each scheduled run checks for a readable video stream before recording. It skips unavailable cameras and keeps their last published reports. The Cornwall map lists assessed feeds with a capture less than 24 hours old, so the last daylight report can remain visible overnight. A manual capture for a single beach reports a failed availability check as an error.
+Each scheduled run checks for a readable video stream before recording. It skips unavailable cameras and keeps their last published reports. Both maps list assessed feeds with a capture from the past 24 hours, so the last daylight report can remain visible overnight. A manual capture for a single beach reports a failed availability check as an error.
 
 Cornwall capture runs hourly from 09:13 through 15:13 UTC. California capture runs hourly from 17:13 through 23:13 UTC. The map opens on Cornwall in daylight and on California after sunset or before sunrise in Cornwall. It estimates sunrise and sunset at Fistral using the [NOAA solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF).
 
