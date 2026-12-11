@@ -93,16 +93,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible surf is small and fairly orderly, with a low shorebreak/whitewater line near the beach and only mild chop; the outer water looks mostly smooth with small rolling breakers.",
+      "explanation": "Visible surf shows a broad foamy breaking zone nearshore with ongoing whitewater wash and some smaller, cleaner lines farther outside; chop appears light to moderate. This looks suitable for beginner whitewater practice, while intermediate and advanced conditions are present but not especially strong or clearly defined.",
       "source": "openai",
-      "capturedAt": "2026-12-11T17:19:24+00:00",
-      "analysedAt": "2026-12-11T17:20:05.184843+00:00",
+      "capturedAt": "2026-12-11T18:23:56+00:00",
+      "analysedAt": "2026-12-11T18:24:26.434102+00:00",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "advanced": "mixed"
       },
-      "frame": "frames/san-elijo_20261211T171924Z.jpg"
+      "frame": "frames/san-elijo_20261211T182356Z.jpg"
     },
     {
       "id": "stinson",
@@ -114,16 +114,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible surf shows multiple parallel bands of breaking waves with broad whitewater and light chop; the beach looks organized and not especially powerful from these frames. Good for beginner whitewater practice, only mixed for intermediate surfers, and not very suitable for advanced surfing based on visible conditions.",
+      "explanation": "Visible surf shows multiple breaking lines with widespread whitewater and some surface chop; conditions look workable for beginner whitewater practice and suitable for intermediate surfers, while advanced surfers may find the scene less challenging.",
       "source": "openai",
-      "capturedAt": "2026-12-11T17:19:32+00:00",
-      "analysedAt": "2026-12-11T17:20:11.377576+00:00",
+      "capturedAt": "2026-12-11T18:24:01+00:00",
+      "analysedAt": "2026-12-11T18:24:33.401269+00:00",
       "skillLevels": {
         "beginner": "favourable",
-        "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "intermediate": "favourable",
+        "advanced": "mixed"
       },
-      "frame": "frames/stinson_20261211T171932Z.jpg"
+      "frame": "frames/stinson_20261211T182401Z.jpg"
     },
     {
       "id": "santa-cruz-main",
@@ -133,18 +133,18 @@
         36.963,
         -122.018
       ],
-      "suitability": "favourable",
-      "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible surf appears small and gentle, with a thin line of whitewater near the shore and light chop across the surface; no clearly defined larger breakers are visible in these frames.",
+      "suitability": "unfavourable",
+      "recommendation": "Look for gentler waves elsewhere",
+      "explanation": "The visible surf zone appears very small and mostly flat, with no clear breaking waves or whitewater; the water surface shows only light chop.",
       "source": "openai",
-      "capturedAt": "2026-12-11T17:19:38+00:00",
-      "analysedAt": "2026-12-11T17:20:18.684113+00:00",
+      "capturedAt": "2026-12-11T18:24:05+00:00",
+      "analysedAt": "2026-12-11T18:24:40.211131+00:00",
       "skillLevels": {
-        "beginner": "favourable",
-        "intermediate": "mixed",
+        "beginner": "unfavourable",
+        "intermediate": "unfavourable",
         "advanced": "unfavourable"
       },
-      "frame": "frames/santa-cruz-main_20261211T171938Z.jpg"
+      "frame": "frames/santa-cruz-main_20261211T182405Z.jpg"
     },
     {
       "id": "capitola",
@@ -156,16 +156,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible small breakers with thin lines of whitewater along the shore and light chop; the surf looks most suitable for beginner whitewater practice, with limited challenge for intermediate surfers and little visible quality for advanced surfing.",
+      "explanation": "Small visible breakers with mostly gentle whitewater close to shore and light chop; conditions look suitable for beginner whitewater practice, mixed for intermediate surfers, and not favorable for advanced surfing.",
       "source": "openai",
-      "capturedAt": "2026-12-11T17:19:44+00:00",
-      "analysedAt": "2026-12-11T17:20:24.039009+00:00",
+      "capturedAt": "2026-12-11T18:24:10+00:00",
+      "analysedAt": "2026-12-11T18:24:46.409187+00:00",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
         "advanced": "unfavourable"
       },
-      "frame": "frames/capitola_20261211T171944Z.jpg"
+      "frame": "frames/capitola_20261211T182410Z.jpg"
     },
     {
       "id": "carpinteria",
@@ -175,18 +175,18 @@
         34.389,
         -119.518
       ],
-      "suitability": "favourable",
-      "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Small, scattered breakers are visible far offshore with limited whitewater and only light chop; the inside area looks relatively calm in these frames.",
+      "suitability": "unfavourable",
+      "recommendation": "Look for gentler waves elsewhere",
+      "explanation": "Low surf activity is visible, with small distant breakers and scattered whitewater/chop over a rocky shoreline; no clearly surfable wave sets are evident in these frames.",
       "source": "openai",
-      "capturedAt": "2026-12-11T17:19:50+00:00",
-      "analysedAt": "2026-12-11T17:20:32.861470+00:00",
+      "capturedAt": "2026-12-11T18:24:14+00:00",
+      "analysedAt": "2026-12-11T18:24:53.595325+00:00",
       "skillLevels": {
-        "beginner": "favourable",
-        "intermediate": "mixed",
+        "beginner": "unfavourable",
+        "intermediate": "unfavourable",
         "advanced": "unfavourable"
       },
-      "frame": "frames/carpinteria_20261211T171950Z.jpg"
+      "frame": "frames/carpinteria_20261211T182414Z.jpg"
     },
     {
       "id": "crescent-beach",
@@ -198,16 +198,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible small, peeling breakers with patches of whitewater and some surface chop; conditions look more suited to beginner whitewater practice than to advanced surfing.",
+      "explanation": "Visible surf is mostly small, broken whitewater with scattered low breaking sections and choppy surface texture across the bay.",
       "source": "openai",
-      "capturedAt": "2026-12-11T17:19:56+00:00",
-      "analysedAt": "2026-12-11T17:20:41.970036+00:00",
+      "capturedAt": "2026-12-11T18:24:18+00:00",
+      "analysedAt": "2026-12-11T18:24:58.866249+00:00",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
         "advanced": "unfavourable"
       },
-      "frame": "frames/crescent-beach_20261211T171956Z.jpg"
+      "frame": "frames/crescent-beach_20261211T182418Z.jpg"
     },
     {
       "id": "manhattan-beach",
