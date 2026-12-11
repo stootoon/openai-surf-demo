@@ -7,18 +7,18 @@
         50.4186,
         -5.1004
       ],
-      "suitability": "favourable",
-      "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Small, distant breaking lines with light whitewater are visible offshore, and the nearshore looks fairly calm with only limited chop. The scene suggests gentle conditions that look suitable for beginner whitewater practice, while intermediate surfers may also find it usable; advanced surfers may find the surf a bit small and less dynamic.",
-      "analysedAt": "2026-12-11T12:27:45.373292+00:00",
+      "suitability": "mixed",
+      "recommendation": "Conditions look mixed",
+      "explanation": "Small, widely spaced breaking lines are visible offshore with light whitewater and only mild chop; the beach appears mostly calm in this view.",
+      "analysedAt": "2026-12-11T13:23:17.209913+00:00",
       "source": "openai",
-      "capturedAt": "2026-12-11T12:27:19+00:00",
+      "capturedAt": "2026-12-11T13:22:58+00:00",
       "skillLevels": {
-        "beginner": "favourable",
-        "intermediate": "favourable",
+        "beginner": "mixed",
+        "intermediate": "mixed",
         "advanced": "mixed"
       },
-      "frame": "frames/fistral_20261211T122719Z.jpg"
+      "frame": "frames/fistral_20261211T132258Z.jpg"
     },
     {
       "id": "porthmeor",
@@ -30,16 +30,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "The clip shows a calm-looking beach with a smooth nearshore surface and only minimal visible whitewater, with no clearly defined breaking waves or choppy surf apparent in these frames.",
+      "explanation": "A distant, blurry beach break is visible with a mostly calm-looking surface and only limited visible whitewater; no clear, distinct breaking waves can be confidently assessed from these frames.",
       "source": "openai",
-      "capturedAt": "2026-12-11T12:27:29+00:00",
-      "analysedAt": "2026-12-11T12:27:51.012783+00:00",
+      "capturedAt": "2026-12-11T13:23:04+00:00",
+      "analysedAt": "2026-12-11T13:23:22.415262+00:00",
       "skillLevels": {
         "beginner": "favourable",
-        "intermediate": "insufficient_evidence",
+        "intermediate": "favourable",
         "advanced": "insufficient_evidence"
       },
-      "frame": "frames/porthmeor_20261211T122729Z.jpg"
+      "frame": "frames/porthmeor_20261211T132304Z.jpg"
     },
     {
       "id": "polzeath",
@@ -49,18 +49,18 @@
         50.5737,
         -4.9189
       ],
-      "suitability": "insufficient_evidence",
-      "recommendation": "Insufficient visible evidence",
-      "explanation": "The frames show a distant bay or beach with mostly smooth-looking water and only faint surface texture; no clear breaking waves, whitewater, or noticeable chop are visible, so surf suitability cannot be assessed from these images.",
+      "suitability": "mixed",
+      "recommendation": "Conditions look mixed",
+      "explanation": "A broad bay is visible with mostly small, faint breakers and scattered whitewater lines, plus light chop/ripple texture on the water. Conditions look more suitable for general surf viewing than for clearly defined riding, with limited visible wave structure.",
       "source": "openai",
-      "capturedAt": "2026-12-11T12:27:37+00:00",
-      "analysedAt": "2026-12-11T12:27:56.836717+00:00",
+      "capturedAt": "2026-12-11T13:23:10+00:00",
+      "analysedAt": "2026-12-11T13:23:28.768314+00:00",
       "skillLevels": {
-        "beginner": "insufficient_evidence",
-        "intermediate": "insufficient_evidence",
-        "advanced": "insufficient_evidence"
+        "beginner": "mixed",
+        "intermediate": "mixed",
+        "advanced": "mixed"
       },
-      "frame": "frames/polzeath_20261211T122737Z.jpg"
+      "frame": "frames/polzeath_20261211T132310Z.jpg"
     },
     {
       "id": "la-jolla-shores",
