@@ -9,16 +9,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible surf is small and mostly broken into gentle whitewater lines with light chop; rocky foreground and shorebreak area are visible. This looks suitable for beginner whitewater practice, while intermediate and advanced suitability is limited by the modest, partly broken surf and visible reef/rock features.",
-      "analysedAt": "2026-12-11T14:22:44.904994+00:00",
+      "explanation": "Small, gently breaking surf with visible whitewater lines and light chop; the water looks most suitable for beginner whitewater practice, while conditions appear less consistent for intermediate and not especially challenging for advanced surfers.",
+      "analysedAt": "2026-12-11T15:21:37.239169+00:00",
       "source": "openai",
-      "capturedAt": "2026-12-11T14:22:23+00:00",
+      "capturedAt": "2026-12-11T15:21:15+00:00",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
-        "advanced": "mixed"
+        "advanced": "unfavourable"
       },
-      "frame": "frames/fistral_20261211T142223Z.jpg"
+      "frame": "frames/fistral_20261211T152115Z.jpg"
     },
     {
       "id": "porthmeor",
@@ -28,18 +28,18 @@
         50.2157,
         -5.4816
       ],
-      "suitability": "mixed",
-      "recommendation": "Conditions look mixed",
-      "explanation": "Visible surf is small and subdued, with a faint line of whitewater near the shore and little obvious breaking elsewhere. The surface looks relatively smooth with only light chop, suggesting limited challenge for advanced surfers and modest practice conditions for beginners and intermediates.",
+      "suitability": "insufficient_evidence",
+      "recommendation": "Insufficient visible evidence",
+      "explanation": "The frames are very blurry and distant, showing a calm-looking bay or beach scene with no clearly visible breakers, whitewater, or chop to assess surf suitability.",
       "source": "openai",
-      "capturedAt": "2026-12-11T14:22:31+00:00",
-      "analysedAt": "2026-12-11T14:22:49.823450+00:00",
+      "capturedAt": "2026-12-11T15:21:23+00:00",
+      "analysedAt": "2026-12-11T15:21:42.088925+00:00",
       "skillLevels": {
-        "beginner": "mixed",
-        "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "beginner": "insufficient_evidence",
+        "intermediate": "insufficient_evidence",
+        "advanced": "insufficient_evidence"
       },
-      "frame": "frames/porthmeor_20261211T142231Z.jpg"
+      "frame": "frames/porthmeor_20261211T152123Z.jpg"
     },
     {
       "id": "polzeath",
@@ -49,18 +49,18 @@
         50.5737,
         -4.9189
       ],
-      "suitability": "mixed",
-      "recommendation": "Conditions look mixed",
-      "explanation": "The bay shows small visible breakers with some whitewater lines and light chop, but the surf appears modest and partly distant. Conditions look somewhat suitable for beginner whitewater practice and possibly intermediate surfers, while the available frames do not provide enough detail for an advanced-surf rating.",
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "Small, scattered breaking lines with broad areas of whitewater and light chop are visible across the bay; conditions look more suitable for whitewater practice than for clean intermediate or advanced surfing.",
       "source": "openai",
-      "capturedAt": "2026-12-11T14:22:37+00:00",
-      "analysedAt": "2026-12-11T14:22:54.325690+00:00",
+      "capturedAt": "2026-12-11T15:21:29+00:00",
+      "analysedAt": "2026-12-11T15:21:48.577953+00:00",
       "skillLevels": {
-        "beginner": "mixed",
+        "beginner": "favourable",
         "intermediate": "mixed",
-        "advanced": "insufficient_evidence"
+        "advanced": "mixed"
       },
-      "frame": "frames/polzeath_20261211T142237Z.jpg"
+      "frame": "frames/polzeath_20261211T152129Z.jpg"
     },
     {
       "id": "la-jolla-shores",
