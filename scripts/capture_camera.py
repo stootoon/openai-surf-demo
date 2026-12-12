@@ -1,5 +1,7 @@
 """Capture five seconds from a public webcam and export the clip."""
 import argparse
+import base64
+import binascii
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import json
@@ -150,9 +152,13 @@ def capture_el_porto_frame(workspace):
     if not jpeg.startswith(b"\xff\xd8") or len(jpeg) > MAX_CLIP_BYTES:
         raise CameraUnavailable("The El Porto camera did not return a usable JPEG.")
 
-    image = workspace / "el-porto.jpg"
+    return package_snapshot(jpeg, workspace, "manhattan-beach", captured_at)
+
+
+def package_snapshot(jpeg, workspace, beach, captured_at):
+    image = workspace / "source.jpg"
     image.write_bytes(jpeg)
-    clip = workspace / f"manhattan-beach_{captured_at:%Y%m%dT%H%M%SZ}.mp4"
+    clip = workspace / f"{beach}_{captured_at:%Y%m%dT%H%M%SZ}.mp4"
     subprocess.run([
         "ffmpeg", "-nostdin", "-v", "error", "-loop", "1", "-i", str(image), "-an",
         "-vf", "scale=-2:'min(540,ih)'", "-t", "5", "-c:v", "libx264",
@@ -160,7 +166,7 @@ def capture_el_porto_frame(workspace):
         "-metadata", f"comment={SNAPSHOT_COMMENT}", str(clip),
     ], check=True, timeout=20, stderr=subprocess.DEVNULL)
     if not 0 < clip.stat().st_size <= MAX_CLIP_BYTES:
-        raise CameraUnavailable("The packaged El Porto frame is too large.")
+        raise CameraUnavailable("The packaged camera frame exceeds the size limit.")
     return clip
 
 
@@ -196,7 +202,26 @@ def main():
     parser.add_argument("--skip-offline", action="store_true", help="Skip cameras that fail the availability check")
     parser.add_argument("--output-dir", type=Path, required=True, help="Save to an existing local folder")
     parser.add_argument("--youtube", action="store_true", help="For Manhattan Beach, use its YouTube video via yt-dlp")
+    parser.add_argument("--frame-event", type=Path, help="Import an operator-provided JPEG from a workflow event")
     args = parser.parse_args()
+
+    if args.frame_event:
+        if not args.beach or not args.output_dir.is_dir():
+            parser.error("Choose a beach and an existing output folder")
+        inputs = json.loads(args.frame_event.read_text())["inputs"]
+        try:
+            captured_at = datetime.strptime(inputs["captured_at"], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc)
+            jpeg = base64.b64decode(inputs["frame_base64"], validate=True)
+        except (KeyError, ValueError, binascii.Error):
+            parser.error("Provide a JPEG and its UTC capture time")
+        if not jpeg.startswith(b"\xff\xd8") or not 0 < len(jpeg) <= 45_000:
+            parser.error("Use a JPEG up to 45 KB")
+        age = datetime.now(timezone.utc) - captured_at
+        if not timedelta(seconds=-30) <= age <= timedelta(hours=24):
+            parser.error("The capture time must be within the past 24 hours")
+        with TemporaryDirectory() as directory:
+            copy_clip(package_snapshot(jpeg, Path(directory), args.beach, captured_at), args.output_dir)
+        return
 
     schedule = os.getenv("CAPTURE_SCHEDULE")
     if args.beach not in beaches:

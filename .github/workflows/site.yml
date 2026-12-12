@@ -16,6 +16,12 @@ on:
       beach:
         description: Beach ID for a single capture (blank runs CAPTURE_BEACHES)
         type: string
+      captured_at:
+        description: UTC capture timestamp when importing a frame (YYYYMMDDTHHMMSSZ)
+        type: string
+      frame_base64:
+        description: Optional base64 JPEG from the selected webcam
+        type: string
 
 permissions: {}
 concurrency:
@@ -49,12 +55,18 @@ jobs:
         continue-on-error: true
         env:
           REQUESTED_BEACH: ${{ inputs.beach }}
+          IMPORT_FRAME: ${{ inputs.frame_base64 != '' }}
           DEFAULT_BEACH: ${{ vars.BEACH_ID }}
           CAPTURE_BEACHES: ${{ vars.CAPTURE_BEACHES }}
           UK_CAPTURE_BEACHES: ${{ vars.UK_CAPTURE_BEACHES }}
           CAMERA_URL: ${{ secrets.CAMERA_URL }}
           CAPTURE_SCHEDULE: ${{ github.event.schedule }}
         run: |
+          if [[ "$IMPORT_FRAME" == "true" ]]; then
+            python3 scripts/capture_camera.py --beach "$REQUESTED_BEACH" \
+              --output-dir "$RUNNER_TEMP/first-break/incoming" --frame-event "$GITHUB_EVENT_PATH"
+            exit
+          fi
           case "$CAPTURE_SCHEDULE" in
             "13 9-15 * * *") selected_beaches="$UK_CAPTURE_BEACHES" ;;
             *) selected_beaches="${CAPTURE_BEACHES:-$DEFAULT_BEACH}" ;;
