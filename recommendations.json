@@ -239,11 +239,19 @@
         34.0094,
         -118.4985
       ],
-      "source": "pending",
-      "suitability": "insufficient_evidence",
-      "recommendation": "Awaiting a clip",
-      "explanation": "The webcam looks across Santa Monica Beach and its pier.",
-      "webcamUrl": "https://www.youtube.com/watch?v=v97JpT3ZA0w"
+      "source": "openai",
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "The view shows a mostly calm ocean with only small, low whitewater lines near the shore and little visible chop, making it suitable for beginner whitewater practice but not ideal for intermediate or advanced surfing from this still.",
+      "webcamUrl": "https://www.youtube.com/watch?v=v97JpT3ZA0w",
+      "capturedAt": "2026-12-12T20:58:55+00:00",
+      "analysedAt": "2026-12-12T21:00:43.666142+00:00",
+      "skillLevels": {
+        "beginner": "favourable",
+        "intermediate": "unfavourable",
+        "advanced": "unfavourable"
+      },
+      "frame": "frames/santa-monica_20261212T205855Z.jpg"
     }
   ]
 }
