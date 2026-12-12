@@ -261,11 +261,19 @@
         33.6556,
         -118.0031
       ],
-      "source": "pending",
-      "suitability": "insufficient_evidence",
-      "recommendation": "Awaiting a clip",
-      "explanation": "The city webcam looks out along Huntington Beach Pier.",
-      "webcamUrl": "https://www.youtube.com/watch?v=mhQjsLBfOoY"
+      "source": "openai",
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "Visible surf is small to moderate with a broad area of whitewater near the shore and some choppy texture outside it. Breakers are present, but the view does not show well-defined larger sets.",
+      "webcamUrl": "https://www.youtube.com/watch?v=mhQjsLBfOoY",
+      "capturedAt": "2026-12-12T21:01:56+00:00",
+      "analysedAt": "2026-12-12T21:02:42.086662+00:00",
+      "skillLevels": {
+        "beginner": "favourable",
+        "intermediate": "mixed",
+        "advanced": "mixed"
+      },
+      "frame": "frames/huntington-beach-pier_20261212T210156Z.jpg"
     }
   ]
 }
