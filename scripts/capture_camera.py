@@ -12,9 +12,7 @@ from tempfile import TemporaryDirectory
 from urllib.error import HTTPError
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
-from uuid import uuid4
 
-DRIVE = "https://www.googleapis.com/drive/v3/files"
 MAX_CLIP_BYTES = 5_000_000
 EL_PORTO_FRAME = "https://ccn-media.coastalcameranetwork.com/California/elporto.stream/latest.jpg"
 SNAPSHOT_COMMENT = "First Break webcam still"
@@ -34,18 +32,15 @@ OZOLIO_CAMERAS = {
 }
 
 
-def request(url, *, token=None, body=None, content_type=None, method=None, limit=None):
+def request_json(url, *, token=None, body=None, content_type=None):
     headers = {"Accept": "application/json"}
     if token:
         headers["Authorization"] = f"Bearer {token}"
     if content_type:
         headers["Content-Type"] = content_type
     try:
-        with urlopen(Request(url, data=body, headers=headers, method=method), timeout=120) as response:
-            data = response.read() if limit is None else response.read(limit + 1)
-            if limit is not None and len(data) > limit:
-                raise SystemExit("Response exceeds the allowed download size")
-            return data
+        with urlopen(Request(url, data=body, headers=headers), timeout=120) as response:
+            return json.load(response)
     except HTTPError as error:
         host = urlsplit(url).hostname
         message = f"Request to {host} failed with HTTP {error.code}"
@@ -62,10 +57,6 @@ def request(url, *, token=None, body=None, content_type=None, method=None, limit
                 if error.code == 429 and re.fullmatch(r"[0-9]{1,8}", retry_after):
                     message += f". Retry after {retry_after} seconds."
         raise SystemExit(message) from None
-
-
-def request_json(url, **kwargs):
-    return json.loads(request(url, **kwargs))
 
 
 def ozolio_stream(beach):
@@ -127,49 +118,6 @@ def capture(feed, clip):
         raise SystemExit("Capture did not produce a usable five-second clip")
 
 
-def drive_token():
-    credentials = urlencode({
-        "client_id": os.environ["DRIVE_CLIENT_ID"],
-        "client_secret": os.environ["DRIVE_CLIENT_SECRET"],
-        "refresh_token": os.environ["DRIVE_REFRESH_TOKEN"],
-        "grant_type": "refresh_token",
-    }).encode()
-    return request_json(
-        "https://oauth2.googleapis.com/token", body=credentials,
-        content_type="application/x-www-form-urlencoded",
-    )["access_token"]
-
-
-
-def already_uploaded(token, slot):
-    query = urlencode({
-        "q": f"trashed = false and appProperties has {{ key='captureSlot' and value='{slot}' }}",
-        "fields": "files(id)",
-        "pageSize": 1,
-    })
-    return bool(request_json(f"{DRIVE}?{query}", token=token)["files"])
-
-
-def upload_file(data, metadata, mime_type, token):
-    boundary = uuid4().hex
-    body = (
-        f"--{boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n"
-        f"{json.dumps(metadata)}\r\n--{boundary}\r\nContent-Type: {mime_type}\r\n\r\n"
-    ).encode() + data + f"\r\n--{boundary}--\r\n".encode()
-    return request_json(
-        "https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id",
-        token=token, body=body, content_type=f"multipart/related; boundary={boundary}",
-    )
-
-
-def upload_clip(clip, folder, token, slot):
-    metadata = {"name": clip.name, "parents": [folder]}
-    if slot:
-        metadata["appProperties"] = {"captureSlot": slot}
-    upload_file(clip.read_bytes(), metadata, "video/mp4", token)
-    print(f"Uploaded {clip.name} to Drive.")
-
-
 def copy_clip(clip, output_dir):
     destination = output_dir / clip.name
     if destination.exists():
@@ -186,7 +134,7 @@ class CameraUnavailable(Exception):
 
 
 def capture_el_porto_frame(workspace):
-    """Wrap the broadcaster's current camera frame for the existing Drive queue."""
+    """Wrap the broadcaster's current camera frame for the assessment pipeline."""
     try:
         with urlopen(EL_PORTO_FRAME, timeout=15) as response:
             captured_at = parsedate_to_datetime(response.headers["Last-Modified"])
@@ -245,24 +193,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--beach", choices=beaches, default=os.getenv("BEACH_ID"))
     parser.add_argument("--skip-offline", action="store_true", help="Skip cameras that fail the availability check")
-    mode = parser.add_mutually_exclusive_group()
-    mode.add_argument("--output-dir", type=Path, help="Save to an existing local or Google Drive-synced folder")
-    mode.add_argument("--upload", action="store_true", help="Upload directly to Drive using OAuth")
+    parser.add_argument("--output-dir", type=Path, required=True, help="Save to an existing local folder")
+    parser.add_argument("--youtube", action="store_true", help="For Manhattan Beach, use its YouTube video via yt-dlp")
     args = parser.parse_args()
 
     schedule = os.getenv("CAPTURE_SCHEDULE")
-    if not schedule and not (args.output_dir or args.upload):
-        parser.error("choose --output-dir or --upload")
     if args.beach not in beaches:
         parser.error("choose a beach with --beach or BEACH_ID")
-    if args.output_dir and not args.output_dir.is_dir():
+    if not args.output_dir.is_dir():
         parser.error("--output-dir must be an existing folder")
 
     now = datetime.now(timezone.utc)
+    beach = next(item for item in data["beaches"] if item["id"] == args.beach)
     if schedule:
         first_hour, _, last_hour = schedule.split()[1].partition("-")
         if not int(first_hour) <= now.hour <= int(last_hour or first_hour):
             print("Skipping a delayed run outside its capture window.")
+            return
+
+        if beach.get("capturedAt") and datetime.fromisoformat(beach["capturedAt"]).strftime("%Y%m%dT%H") == now.strftime("%Y%m%dT%H"):
+            print(f"Skipping {args.beach}: This hour's capture is already published.")
             return
 
     def unavailable(reason):
@@ -271,7 +221,7 @@ def main():
             return
         parser.exit(1, f"Camera unavailable for {args.beach}: {reason}\n")
 
-    use_snapshot = args.beach == "manhattan-beach" and not os.getenv("CAMERA_URL") and args.upload
+    use_snapshot = args.beach == "manhattan-beach" and not os.getenv("CAMERA_URL") and not args.youtube
     if not use_snapshot:
         try:
             feed = resolve_feed(args.beach, data)
@@ -284,20 +234,6 @@ def main():
         source = urlsplit(feed)
         if source.scheme != "https" or not source.hostname or source.username or source.password:
             parser.error("set CAMERA_URL to a direct public HTTPS video source")
-
-    slot = f"{args.beach}_{now:%Y%m%dT%H}" if schedule else None
-    if not args.output_dir:
-        folder = os.getenv("DRIVE_INCOMING_FOLDER_ID", "")
-        if not re.fullmatch(r"[A-Za-z0-9_-]+", folder):
-            parser.error("set DRIVE_INCOMING_FOLDER_ID to the folder ID")
-        required = ("DRIVE_CLIENT_ID", "DRIVE_CLIENT_SECRET", "DRIVE_REFRESH_TOKEN")
-        missing = [name for name in required if not os.getenv(name)]
-        if missing:
-            parser.error("set " + ", ".join(missing))
-        token = drive_token()
-        if slot and already_uploaded(token, slot):
-            print("This scheduled capture is already in Drive.")
-            return
 
     with TemporaryDirectory() as directory:
         workspace = Path(directory)
@@ -317,10 +253,10 @@ def main():
             parser.exit(1, "Install FFmpeg and ensure ffmpeg and ffprobe are on PATH.\n")
         except (subprocess.SubprocessError, ValueError):
             parser.exit(1, "The configured feed did not return a usable clip.\n")
-        if args.output_dir:
-            copy_clip(clip, args.output_dir)
-        else:
-            upload_clip(clip, folder, token, slot)
+        if use_snapshot and beach.get("frame") == f"frames/{clip.stem}.jpg":
+            print("Skipping manhattan-beach: This webcam frame is already published.")
+            return
+        copy_clip(clip, args.output_dir)
 
 
 if __name__ == "__main__":
