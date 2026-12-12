@@ -5,6 +5,7 @@ const suitabilityLabels = {
   mixed: "Mixed conditions",
   unfavourable: "Challenging surf",
   insufficient_evidence: "Insufficient evidence",
+  webcam_only: "Webcam only",
 };
 
 const beachList = document.querySelector("#beaches");
@@ -42,16 +43,16 @@ function selectBeach(beach, openPopup = true) {
     time.dateTime = date;
     timestamp.append(time, " UK time");
   } else {
-    timestamp.textContent = "Awaiting first assessment";
+    timestamp.textContent = "No report from the past 24 hours.";
   }
 
   detail.replaceChildren(
     statusLabel(beach.suitability),
     element("h3", beach.name),
     element("p", beach.recommendation, "recommendation"),
-    element("p", beach.explanation),
     timestamp,
   );
+  if (beach.explanation) timestamp.before(element("p", beach.explanation));
   if (beach.webcamUrl) {
     const webcam = element("a", "Watch webcam");
     webcam.href = beach.webcamUrl;
@@ -138,10 +139,9 @@ function renderMap(beaches) {
     const date = beach.capturedAt || beach.analysedAt;
     popup.append(
       element("strong", beach.name),
-      element("p", beach.source === "pending" ? beach.recommendation : `${live ? "OpenAI" : "Mock recommendation"} · ${beach.recommendation}`),
-      element("p", beach.explanation),
-
+      element("p", live ? `OpenAI · ${beach.recommendation}` : beach.recommendation),
     );
+    if (beach.explanation) popup.append(element("p", beach.explanation));
     if (date) popup.append(element("small", `${live ? "Clip captured" : "Sample analysis"} · ${analysisDate.format(new Date(date))} UK time`));
     marker.bindPopup(popup).on("click", () => selectBeach(beach));
     markers.set(beach.id, marker);
@@ -205,9 +205,15 @@ async function loadRecommendations() {
   if (!response.ok) throw new Error(`Recommendations returned HTTP ${response.status}`);
   const reports = await response.json();
   const cutoff = Date.now() - 24 * 60 * 60 * 1000;
-  const beaches = reports.beaches.filter((beach) =>
-    beach.source === "openai" && Date.parse(beach.capturedAt) >= cutoff
-  );
+  const beaches = reports.beaches.flatMap((beach) => {
+    if (beach.source === "openai" && Date.parse(beach.capturedAt) >= cutoff) return [beach];
+    if (!beach.webcamUrl) return [];
+    return [{
+      id: beach.id, name: beach.name, region: beach.region, coordinates: beach.coordinates,
+      webcamUrl: beach.webcamUrl, suitability: "webcam_only", recommendation: "Watch the surf",
+      explanation: "",
+    }];
+  });
   const regions = document.querySelector("#region");
   const dataStatus = document.querySelector("#data-status");
   if (!beaches.length) {
@@ -218,8 +224,6 @@ async function loadRecommendations() {
     detail.replaceChildren();
     return;
   }
-  dataStatus.textContent = "OpenAI clip analyses";
-
   const availableRegions = new Set(beaches.map((beach) => beach.region || "Cornwall"));
   for (const region of availableRegions) {
     regions.append(new Option(region, region));
@@ -229,6 +233,8 @@ async function loadRecommendations() {
   regions.addEventListener("change", () => {
     const visible = beaches.filter((beach) => (beach.region || "Cornwall") === regions.value);
     for (const beach of beaches) buttons.get(beach.id).parentElement.hidden = !visible.includes(beach);
+    dataStatus.textContent = visible.some((beach) => beach.source === "openai")
+      ? "OpenAI clip analyses" : "Webcams";
     selectBeach(visible[0], false);
   });
 
@@ -244,6 +250,7 @@ async function loadRecommendations() {
     buttons.set(beach.id, button);
   }
   for (const suitability of Object.keys(suitabilityLabels)) {
+    if (suitability === "webcam_only" && !beaches.some((beach) => beach.suitability === suitability)) continue;
     const item = element("li", "");
     item.append(statusLabel(suitability));
     document.querySelector("#legend").append(item);

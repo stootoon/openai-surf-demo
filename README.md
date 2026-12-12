@@ -1,6 +1,6 @@
 # First Break with OpenAI
 
-A GitHub Pages surf demo for Cornwall and California. The map shows webcam assessments from the past 24 hours. Beginner suitability determines the marker colour. The details show ratings for all three skill levels and a frame from the assessed clip when available. These experimental ratings describe visible surf conditions and are not safety assessments.
+A GitHub Pages surf demo for Cornwall and California. The map shows webcam assessments from the past 24 hours. Beaches with a viewing link can also appear as webcam-only entries. Beginner suitability determines the marker colour. The details show ratings for all three skill levels and a frame from the assessed clip when available. These experimental ratings describe visible surf conditions and are not safety assessments.
 
 ## Try one clip locally
 

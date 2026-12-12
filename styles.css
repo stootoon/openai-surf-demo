@@ -94,6 +94,6 @@ footer { border-top: 1px solid var(--line); padding-block: 18px; display: flex; 
   .how { margin-block: 30px; }
 }
 
-.insufficient_evidence { --status-color: #566975; }
+.insufficient_evidence, .webcam_only { --status-color: #566975; }
 
 #region { margin: 0 0 0.75rem 0.25rem; font: inherit; }
