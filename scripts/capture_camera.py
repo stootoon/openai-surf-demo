@@ -171,7 +171,7 @@ def resolve_feed(beach, data):
             feed = ozolio_stream(beach)
         except (SystemExit, OSError, ValueError) as error:
             raise CameraUnavailable("Could not open the Ozolio webcam.") from error
-    if not feed and beach == "manhattan-beach":
+    if not feed and beach in {"manhattan-beach", "santa-monica"}:
         webcam = next(item["webcamUrl"] for item in data["beaches"] if item["id"] == beach)
         try:
             feed = subprocess.check_output([
@@ -229,7 +229,7 @@ def main():
         except CameraUnavailable as error:
             return unavailable(str(error))
         except FileNotFoundError:
-            parser.error("Install yt-dlp to capture the Manhattan Beach YouTube livestream locally")
+            parser.error("Install yt-dlp to capture this YouTube livestream")
         if not feed:
             parser.error("set CAMERA_URL to a direct public HTTPS video source")
         source = urlsplit(feed)

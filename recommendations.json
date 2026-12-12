@@ -230,6 +230,20 @@
         "advanced": "mixed"
       },
       "frame": "frames/manhattan-beach_20261212T205139Z.jpg"
+    },
+    {
+      "id": "santa-monica",
+      "name": "Santa Monica Beach · Pier",
+      "region": "California",
+      "coordinates": [
+        34.0094,
+        -118.4985
+      ],
+      "source": "pending",
+      "suitability": "insufficient_evidence",
+      "recommendation": "Awaiting a clip",
+      "explanation": "The webcam looks across Santa Monica Beach and its pier.",
+      "webcamUrl": "https://www.youtube.com/watch?v=v97JpT3ZA0w"
     }
   ]
 }

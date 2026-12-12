@@ -39,6 +39,7 @@ Cornwall capture runs hourly from 09:13 through 15:13 UTC. California capture ru
 | `carpinteria` | [WebCOOS Carpinteria State Beach camera](https://webcoos.org/cameras/carpinteria/) | Direct live HLS with a view of waves breaking along the coast. |
 | `crescent-beach` | [WebCOOS Crescent City camera](https://webcoos.org/cameras/crescent_city/) | Direct live HLS looking across Crescent Beach. |
 | `manhattan-beach` | [The Surfers View El Porto camera](https://thesurfersview.com/live-cams/california/el-porto-beach-cam-and-surf-report/) · [YouTube livestream](https://www.youtube.com/watch?v=tBEIYdw1HeM) | Scheduled capture uses a fresh JPEG from the camera operator and assesses it as a still. Use `--youtube` with yt-dlp installed to capture the YouTube feed locally. |
+| `santa-monica` | [Explore.org Santa Monica Beach and Pier](https://explore.org/livecams/santa-monica-beach) · [YouTube livestream](https://www.youtube.com/watch?v=v97JpT3ZA0w) | Live clip capture with yt-dlp. |
 | `fistral` | [Seaspray Cafe via Aspects Holidays](https://www.aspects-holidays.co.uk/webcams/newquay) | Uses the public webcam player. |
 | `porthmeor` | [Aspects Holidays Porthmeor webcam](https://www.aspects-holidays.co.uk/st-ives-porthmeor-webcam) | Public webcam player overlooking the beach at St Ives. |
 | `polzeath` | [Polzeath Beach House webcam](https://polzeathbeachhouse.co.uk/webcam/) | Direct live HLS across Hayle Bay. |
