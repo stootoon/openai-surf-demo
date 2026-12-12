@@ -136,7 +136,8 @@ class CameraUnavailable(Exception):
 def capture_el_porto_frame(workspace):
     """Wrap the broadcaster's current camera frame for the assessment pipeline."""
     try:
-        with urlopen(EL_PORTO_FRAME, timeout=15) as response:
+        request = Request(EL_PORTO_FRAME, headers={"Cache-Control": "no-cache"})
+        with urlopen(request, timeout=15) as response:
             captured_at = parsedate_to_datetime(response.headers["Last-Modified"])
             jpeg = response.read(MAX_CLIP_BYTES + 1)
     except (OSError, TypeError, ValueError, KeyError) as error:
@@ -144,8 +145,8 @@ def capture_el_porto_frame(workspace):
     if captured_at.tzinfo is None:
         raise CameraUnavailable("The El Porto frame has no usable timestamp.")
     age = datetime.now(timezone.utc) - captured_at
-    if not timedelta(seconds=-30) <= age <= timedelta(minutes=3):
-        raise CameraUnavailable("The El Porto frame is out of date.")
+    if not timedelta(seconds=-30) <= age <= timedelta(minutes=10):
+        raise CameraUnavailable(f"The El Porto frame is out of date ({age.total_seconds():.0f} seconds old).")
     if not jpeg.startswith(b"\xff\xd8") or len(jpeg) > MAX_CLIP_BYTES:
         raise CameraUnavailable("The El Porto camera did not return a usable JPEG.")
 
