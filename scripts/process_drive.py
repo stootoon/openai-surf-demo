@@ -10,7 +10,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from urllib.parse import urlencode
 
-from capture_to_drive import DRIVE, MAX_CLIP_BYTES, drive_token, request, request_json, upload_file
+from capture_to_drive import DRIVE, MAX_CLIP_BYTES, SNAPSHOT_COMMENT, drive_token, request, request_json, upload_file
 
 DATA = Path(__file__).resolve().parents[1] / "recommendations.json"
 MODEL = "gpt-5.4-mini"
@@ -33,14 +33,19 @@ PROMPT = (
 )
 
 
-def clip_duration(clip):
-    duration = float(subprocess.check_output([
-        "ffprobe", "-v", "error", "-show_entries", "format=duration",
-        "-of", "default=noprint_wrappers=1:nokey=1", str(clip),
-    ], text=True, timeout=10))
+def clip_metadata(clip):
+    metadata = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_entries", "format=duration:format_tags=comment",
+        "-of", "json", str(clip),
+    ], text=True, timeout=10))["format"]
+    duration = float(metadata["duration"])
     if not 1 <= duration <= 60:
         raise ValueError("Expected a clip between 1 and 60 seconds")
-    return duration
+    return duration, metadata.get("tags", {}).get("comment") == SNAPSHOT_COMMENT
+
+
+def clip_duration(clip):
+    return clip_metadata(clip)[0]
 
 
 def extract_frame(clip, image, offset):
@@ -54,13 +59,20 @@ def extract_frame(clip, image, offset):
 
 
 def frames(clip, workspace):
-    duration = clip_duration(clip)
-    content = [{"type": "input_text", "text": PROMPT}]
-    for fraction in (0.1, 0.3, 0.5, 0.7, 0.9):
+    duration, is_still = clip_metadata(clip)
+    prompt = PROMPT
+    if is_still:
+        prompt = PROMPT.replace(
+            "These are consecutive sampled frames from a short surf clip, in time order.",
+            "This is a single still from a surf webcam. Base the report on this view and do not infer motion.",
+        )
+    content = [{"type": "input_text", "text": prompt}]
+    for fraction in ((0.5,) if is_still else (0.1, 0.3, 0.5, 0.7, 0.9)):
         offset = duration * fraction
         image = workspace / ("report.jpg" if fraction == 0.5 else "sample.jpg")
         jpeg = base64.b64encode(extract_frame(clip, image, offset)).decode("ascii")
-        content.append({"type": "input_text", "text": f"Frame at {offset:.2f} seconds"})
+        if not is_still:
+            content.append({"type": "input_text", "text": f"Frame at {offset:.2f} seconds"})
         content.append({"type": "input_image", "detail": "high", "image_url": "data:image/jpeg;base64," + jpeg})
     return content
 

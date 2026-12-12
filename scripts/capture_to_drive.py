@@ -1,6 +1,7 @@
 """Capture five seconds from a public webcam and export the clip."""
 import argparse
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 import json
 import os
 from pathlib import Path
@@ -15,6 +16,8 @@ from uuid import uuid4
 
 DRIVE = "https://www.googleapis.com/drive/v3/files"
 MAX_CLIP_BYTES = 5_000_000
+EL_PORTO_FRAME = "https://ccn-media.coastalcameranetwork.com/California/elporto.stream/latest.jpg"
+SNAPSHOT_COMMENT = "First Break webcam still"
 CAMERAS = {
     "la-jolla-shores": "https://s59.ipcamlive.com/streams/3btnkcdpny9o7xkyw/stream.m3u8",
     "santa-cruz-main": "https://stage-ams.srv.axds.co/stream/adaptive/cencoos/santacruzwharf/hls.m3u8",
@@ -182,6 +185,36 @@ class CameraUnavailable(Exception):
     pass
 
 
+def capture_el_porto_frame(workspace):
+    """Wrap the broadcaster's current camera frame for the existing Drive queue."""
+    try:
+        with urlopen(EL_PORTO_FRAME, timeout=15) as response:
+            captured_at = parsedate_to_datetime(response.headers["Last-Modified"])
+            jpeg = response.read(MAX_CLIP_BYTES + 1)
+    except (OSError, TypeError, ValueError, KeyError) as error:
+        raise CameraUnavailable("The El Porto frame could not be fetched.") from error
+    if captured_at.tzinfo is None:
+        raise CameraUnavailable("The El Porto frame has no usable timestamp.")
+    age = datetime.now(timezone.utc) - captured_at
+    if not timedelta(seconds=-30) <= age <= timedelta(minutes=3):
+        raise CameraUnavailable("The El Porto frame is out of date.")
+    if not jpeg.startswith(b"\xff\xd8") or len(jpeg) > MAX_CLIP_BYTES:
+        raise CameraUnavailable("The El Porto camera did not return a usable JPEG.")
+
+    image = workspace / "el-porto.jpg"
+    image.write_bytes(jpeg)
+    clip = workspace / f"manhattan-beach_{captured_at:%Y%m%dT%H%M%SZ}.mp4"
+    subprocess.run([
+        "ffmpeg", "-nostdin", "-v", "error", "-loop", "1", "-i", str(image), "-an",
+        "-vf", "scale=-2:'min(540,ih)'", "-t", "5", "-c:v", "libx264",
+        "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+        "-metadata", f"comment={SNAPSHOT_COMMENT}", str(clip),
+    ], check=True, timeout=20, stderr=subprocess.DEVNULL)
+    if not 0 < clip.stat().st_size <= MAX_CLIP_BYTES:
+        raise CameraUnavailable("The packaged El Porto frame is too large.")
+    return clip
+
+
 def resolve_feed(beach, data):
     feed = os.getenv("CAMERA_URL") or CAMERAS.get(beach)
     if not feed and beach in OZOLIO_CAMERAS:
@@ -238,17 +271,19 @@ def main():
             return
         parser.exit(1, f"Camera unavailable for {args.beach}: {reason}\n")
 
-    try:
-        feed = resolve_feed(args.beach, data)
-    except CameraUnavailable as error:
-        return unavailable(str(error))
-    except FileNotFoundError:
-        parser.error("Install yt-dlp to capture the Manhattan Beach YouTube livestream")
-    if not feed:
-        parser.error("set CAMERA_URL to a direct public HTTPS video source")
-    source = urlsplit(feed)
-    if source.scheme != "https" or not source.hostname or source.username or source.password:
-        parser.error("set CAMERA_URL to a direct public HTTPS video source")
+    use_snapshot = args.beach == "manhattan-beach" and not os.getenv("CAMERA_URL") and args.upload
+    if not use_snapshot:
+        try:
+            feed = resolve_feed(args.beach, data)
+        except CameraUnavailable as error:
+            return unavailable(str(error))
+        except FileNotFoundError:
+            parser.error("Install yt-dlp to capture the Manhattan Beach YouTube livestream locally")
+        if not feed:
+            parser.error("set CAMERA_URL to a direct public HTTPS video source")
+        source = urlsplit(feed)
+        if source.scheme != "https" or not source.hostname or source.username or source.password:
+            parser.error("set CAMERA_URL to a direct public HTTPS video source")
 
     slot = f"{args.beach}_{now:%Y%m%dT%H}" if schedule else None
     if not args.output_dir:
@@ -264,18 +299,20 @@ def main():
             print("This scheduled capture is already in Drive.")
             return
 
-    try:
-        check_camera(feed)
-    except FileNotFoundError:
-        parser.exit(1, "Install FFmpeg and ensure ffprobe is on PATH.\n")
-    except (subprocess.SubprocessError, ValueError):
-        return unavailable("The video feed failed its availability check.")
-
-    filename = f"{args.beach}_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.mp4"
     with TemporaryDirectory() as directory:
-        clip = Path(directory) / filename
+        workspace = Path(directory)
         try:
-            capture(feed, clip)
+            if use_snapshot:
+                clip = capture_el_porto_frame(workspace)
+            else:
+                try:
+                    check_camera(feed)
+                except (subprocess.SubprocessError, ValueError) as error:
+                    raise CameraUnavailable("The video feed failed its availability check.") from error
+                clip = workspace / f"{args.beach}_{datetime.now(timezone.utc):%Y%m%dT%H%M%SZ}.mp4"
+                capture(feed, clip)
+        except CameraUnavailable as error:
+            return unavailable(str(error))
         except FileNotFoundError:
             parser.exit(1, "Install FFmpeg and ensure ffmpeg and ffprobe are on PATH.\n")
         except (subprocess.SubprocessError, ValueError):
