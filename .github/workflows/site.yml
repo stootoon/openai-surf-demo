@@ -82,7 +82,7 @@ jobs:
             capture_options+=(--skip-offline)
           fi
           for beach in "${beaches[@]}"; do
-            if [[ "$beach" == "santa-monica" ]]; then
+            if [[ "$beach" == "santa-monica" || "$beach" == "huntington-beach-pier" ]]; then
               if python3 -m venv "$RUNNER_TEMP/surf-youtube" &&
                   "$RUNNER_TEMP/surf-youtube/bin/python" -m pip install --quiet yt-dlp==2026.12.06; then
                 export PATH="$RUNNER_TEMP/surf-youtube/bin:$PATH"

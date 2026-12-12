@@ -177,7 +177,7 @@ def resolve_feed(beach, data):
             feed = ozolio_stream(beach)
         except (SystemExit, OSError, ValueError) as error:
             raise CameraUnavailable("Could not open the Ozolio webcam.") from error
-    if not feed and beach in {"manhattan-beach", "santa-monica"}:
+    if not feed and beach in {"manhattan-beach", "santa-monica", "huntington-beach-pier"}:
         webcam = next(item["webcamUrl"] for item in data["beaches"] if item["id"] == beach)
         try:
             feed = subprocess.check_output([
