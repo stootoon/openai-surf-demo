@@ -14,7 +14,7 @@ on:
           - deploy
           - capture-and-process
       beach:
-        description: Beach ID for a single capture (blank runs CAPTURE_BEACHES)
+        description: Space-separated beach IDs (blank runs CAPTURE_BEACHES)
         type: string
       captured_at:
         description: UTC capture timestamp when importing a frame (YYYYMMDDTHHMMSSZ)
@@ -78,8 +78,13 @@ jobs:
           fi
           failed=0
           capture_options=(--output-dir "$RUNNER_TEMP/first-break/incoming")
-          if [[ -z "$REQUESTED_BEACH" ]]; then
+          if [[ -z "$REQUESTED_BEACH" ]] || (( ${#beaches[@]} > 1 )); then
             capture_options+=(--skip-offline)
+          fi
+          if [[ " ${beaches[*]} " =~ [[:space:]](gwithian|porthtowan|watergate-bay)[[:space:]] ]]; then
+            python3 -m venv "$RUNNER_TEMP/surf-player"
+            "$RUNNER_TEMP/surf-player/bin/python" -m pip install --quiet playwright==1.66.0
+            export PATH="$RUNNER_TEMP/surf-player/bin:$PATH"
           fi
           for beach in "${beaches[@]}"; do
             if [[ "$beach" == "santa-monica" || "$beach" == "huntington-beach-pier" ]]; then
@@ -93,7 +98,7 @@ jobs:
               fi
             fi
             camera_url=
-            if [[ "$beach" == "$DEFAULT_BEACH" || -n "$REQUESTED_BEACH" ]]; then
+            if [[ "$beach" == "$DEFAULT_BEACH" || ( -n "$REQUESTED_BEACH" && ${#beaches[@]} == 1 ) ]]; then
               camera_url="$CAMERA_URL"
             fi
             if ! CAMERA_URL="$camera_url" python3 scripts/capture_camera.py --beach "$beach" "${capture_options[@]}"; then

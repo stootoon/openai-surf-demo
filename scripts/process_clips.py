@@ -142,7 +142,7 @@ def save_result(data, beach, captured_at, result, frame_name, jpeg):
     previous_frame = beach.get("frame")
     beginner = ratings["beginner"]
     updated = dict(
-        beach, source="openai", capturedAt=captured_at.isoformat(), analysedAt=result["analysedAt"],
+        beach, source="openai", mediaType=result.get("mediaType", "clip"), capturedAt=captured_at.isoformat(), analysedAt=result["analysedAt"],
         suitability=beginner, recommendation=STATUSES[beginner], explanation=summary,
         skillLevels=ratings, frame=frame_relative,
     )
@@ -172,7 +172,8 @@ def assessment_record(clip, captured_at, workspace):
     validate_assessment(result)
     print(f"{clip.name}: {result['model']}, {result['inputTokens']} input tokens "
           f"({result['cachedInputTokens']} cached), {result['outputTokens']} output tokens.")
-    return {"clip": clip.name, "frame": clip.with_suffix(".jpg").name,
+    return {"mediaType": "still" if clip_metadata(clip)[1] else "clip",
+            "clip": clip.name, "frame": clip.with_suffix(".jpg").name,
             "capturedAt": captured_at.isoformat(), **result}
 
 

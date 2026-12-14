@@ -1,6 +1,6 @@
 # First Break with OpenAI
 
-A GitHub Pages surf demo for Cornwall and California. The map shows webcam assessments from the past 24 hours. Beaches with a viewing link can also appear as webcam-only entries. Beginner suitability determines the marker colour. The details show ratings for all three skill levels and a frame from the assessed clip when available. These experimental ratings describe visible surf conditions and are not safety assessments.
+A GitHub Pages surf demo for Cornwall and California. The map shows webcam assessments from the past 24 hours. Beaches awaiting a fresh report show a pending status and a camera link. Beginner suitability determines the marker colour. The details show ratings for all three skill levels and a frame from the assessed clip when available. These experimental ratings describe visible surf conditions and are not safety assessments.
 
 ## Try one clip locally
 
@@ -47,11 +47,13 @@ Cornwall capture runs hourly from 09:13 through 15:13 UTC. California capture ru
 | `porthmeor` | [Aspects Holidays Porthmeor webcam](https://www.aspects-holidays.co.uk/st-ives-porthmeor-webcam) | Public webcam player overlooking the beach at St Ives. |
 | `polzeath` | [Polzeath Beach House webcam](https://polzeathbeachhouse.co.uk/webcam/) | Direct live HLS across Hayle Bay. |
 | `crooklets` | [Crooklets Beach, Bude](https://www.aspects-holidays.co.uk/webcams/bude) | Scheduled clip capture |
-| `gwithian` | [Gwithian](https://www.camsecure.co.uk/Camsecure3/Gwithian_Beach_Webcam.html) | Webcam only |
+| `gwithian` | [Gwithian](https://www.sunset-surf.com/gwithian-webcam/) | Scheduled still capture |
 | `hayle` | [Hayle Beach](https://www.camsecure.co.uk/hayle_webcam.html) | Scheduled clip capture |
 | `mawgan-porth` | [Mawgan Porth](https://www.camsecure.co.uk/mawgan%20porth%20surf%20webcam.html) | Scheduled clip capture |
-| `watergate-bay` | [Watergate Bay](https://www.watergatebay.co.uk/webcam/) | Webcam only |
-| `porthtowan` | [Porthtowan](https://www.blue-bar.co.uk/webcam/) | Webcam only |
+| `watergate-bay` | [Watergate Bay](https://www.watergatebay.co.uk/webcam/) | Scheduled still capture |
+| `porthtowan` | [Porthtowan](https://www.blue-bar.co.uk/webcam/) | Scheduled still capture |
+
+Gwithian, Watergate Bay and Porthtowan use Playwright with Chrome to sample the playing video on the public webcam page. Low-detail frames are skipped. Still assessments use one image and do not infer motion.
 
 For another camera, set `CAMERA_URL` to a direct HTTPS video URL for the selected beach. This also overrides a built-in feed.
 

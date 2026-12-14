@@ -5,7 +5,7 @@ const suitabilityLabels = {
   mixed: "Mixed conditions",
   unfavourable: "Challenging surf",
   insufficient_evidence: "Insufficient evidence",
-  webcam_only: "Webcam only",
+  webcam_only: "Awaiting assessment",
 };
 
 const beachList = document.querySelector("#beaches");
@@ -30,6 +30,10 @@ function statusLabel(suitability) {
   return element("span", suitabilityLabels[suitability], `status ${suitability}`);
 }
 
+function captureLabel(beach) {
+  return beach.mediaType === "still" ? "Still captured" : "Clip captured";
+}
+
 function selectBeach(beach, openPopup = true) {
   for (const [id, button] of buttons) {
     button.setAttribute("aria-pressed", String(id === beach.id));
@@ -37,7 +41,7 @@ function selectBeach(beach, openPopup = true) {
 
   const date = beach.capturedAt || beach.analysedAt;
 
-  const timestamp = element("p", beach.source === "openai" ? "OpenAI · Clip captured " : "Mock data · Sample analysis ", "timestamp");
+  const timestamp = element("p", beach.source === "openai" ? `OpenAI · ${captureLabel(beach)} ` : "Mock data · Sample analysis ", "timestamp");
   if (date) {
     const time = element("time", analysisDate.format(new Date(date)));
     time.dateTime = date;
@@ -64,7 +68,7 @@ function selectBeach(beach, openPopup = true) {
     const image = document.createElement("img");
     image.className = "capture-frame";
     image.src = beach.frame;
-    image.alt = `Webcam frame from the assessed clip at ${beach.name}`;
+    image.alt = `Assessed webcam view at ${beach.name}`;
     image.decoding = "async";
     image.addEventListener("error", () => image.remove());
     detail.querySelector("h3").after(image);
@@ -142,7 +146,7 @@ function renderMap(beaches) {
       element("p", live ? `OpenAI · ${beach.recommendation}` : beach.recommendation),
     );
     if (beach.explanation) popup.append(element("p", beach.explanation));
-    if (date) popup.append(element("small", `${live ? "Clip captured" : "Sample analysis"} · ${analysisDate.format(new Date(date))} UK time`));
+    if (date) popup.append(element("small", `${live ? captureLabel(beach) : "Sample analysis"} · ${analysisDate.format(new Date(date))} UK time`));
     marker.bindPopup(popup).on("click", () => selectBeach(beach));
     markers.set(beach.id, marker);
   }
@@ -235,7 +239,7 @@ async function loadRecommendations() {
     const visible = beaches.filter((beach) => (beach.region || "Cornwall") === regions.value);
     for (const beach of beaches) buttons.get(beach.id).parentElement.hidden = !visible.includes(beach);
     dataStatus.textContent = visible.some((beach) => beach.source === "openai")
-      ? "OpenAI clip analyses" : "Webcams";
+      ? "OpenAI surf reports" : "Webcams";
     selectBeach(visible[0], false);
   });
 

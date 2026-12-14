@@ -138,6 +138,52 @@ class CameraUnavailable(Exception):
     pass
 
 
+PLAYER_STILLS = {"gwithian", "porthtowan", "watergate-bay"}
+
+
+def player_frame(url):
+    """Read the playing video itself so page dialogs cannot obscure the sea."""
+    from playwright.sync_api import Error, sync_playwright
+
+    try:
+        with sync_playwright() as playwright:
+            browser = playwright.chromium.launch(channel="chrome")
+            page = browser.new_page()
+            page.goto(url, wait_until="commit", timeout=20000)
+            player = page.frame_locator('iframe[src^="https://embed.cdn-surfline.com/cams/"]')
+            video = player.locator("video").first
+            video.scroll_into_view_if_needed(timeout=25000)
+            video.evaluate("v => { v.muted = true; v.play(); }")
+            for _ in range(30):
+                page.wait_for_timeout(500)
+                encoded = video.evaluate("""v => {
+                    if (v.paused || v.currentTime < 2 || v.readyState < 2 || v.videoWidth < 320)
+                        return null;
+                    const canvas = document.createElement("canvas");
+                    canvas.width = Math.min(960, v.videoWidth);
+                    canvas.height = Math.round(canvas.width * v.videoHeight / v.videoWidth);
+                    canvas.getContext("2d").drawImage(v, 0, 0, canvas.width, canvas.height);
+                    return canvas.toDataURL("image/jpeg", 0.9).split(",")[1];
+                }""", timeout=5000)
+                if encoded:
+                    return base64.b64decode(encoded, validate=True)
+    except Error as error:
+        raise CameraUnavailable("Could not read the public webcam player.") from error
+    raise CameraUnavailable("The webcam did not start playing.")
+
+
+def capture_surf_frame(beach, workspace):
+    jpeg = player_frame(beach["webcamUrl"])
+    # Exclude timestamp and logo margins when checking for blank or fogged lenses.
+    pixels = subprocess.run([
+        "ffmpeg", "-v", "error", "-i", "-", "-vf", "crop=iw*0.8:ih*0.7,scale=160:90",
+        "-pix_fmt", "gray", "-f", "rawvideo", "-"
+    ], input=jpeg, capture_output=True, check=True, timeout=10).stdout
+    if len(pixels) != 160 * 90 or sum(abs(a-b) > 8 for a,b in zip(pixels, pixels[160:])) < 50:
+        raise CameraUnavailable("No clear detail in the webcam frame.")
+    return package_snapshot(jpeg, workspace, beach["id"], datetime.now(timezone.utc))
+
+
 def capture_el_porto_frame(workspace):
     """Wrap the broadcaster's current camera frame for the assessment pipeline."""
     try:
@@ -250,7 +296,7 @@ def main():
             return
         parser.exit(1, f"Camera unavailable for {args.beach}: {reason}\n")
 
-    use_snapshot = args.beach == "manhattan-beach" and not os.getenv("CAMERA_URL") and not args.youtube
+    use_snapshot = args.beach in PLAYER_STILLS | {"manhattan-beach"} and not os.getenv("CAMERA_URL") and not args.youtube
     if not use_snapshot:
         try:
             feed = resolve_feed(args.beach, data)
@@ -267,7 +313,9 @@ def main():
     with TemporaryDirectory() as directory:
         workspace = Path(directory)
         try:
-            if use_snapshot:
+            if use_snapshot and args.beach != "manhattan-beach":
+                clip = capture_surf_frame(beach, workspace)
+            elif use_snapshot:
                 clip = capture_el_porto_frame(workspace)
             else:
                 try:

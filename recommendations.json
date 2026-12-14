@@ -81,8 +81,8 @@
         50.222,
         -5.394
       ],
-      "webcamUrl": "https://www.camsecure.co.uk/Camsecure3/Gwithian_Beach_Webcam.html",
-      "source": "webcam_only"
+      "webcamUrl": "https://www.sunset-surf.com/gwithian-webcam/",
+      "source": "pending"
     },
     {
       "id": "hayle",
@@ -115,7 +115,7 @@
         -5.043
       ],
       "webcamUrl": "https://www.watergatebay.co.uk/webcam/",
-      "source": "webcam_only"
+      "source": "pending"
     },
     {
       "id": "porthtowan",
@@ -126,7 +126,7 @@
         -5.244
       ],
       "webcamUrl": "https://www.blue-bar.co.uk/webcam/",
-      "source": "webcam_only"
+      "source": "pending"
     },
     {
       "id": "la-jolla-shores",
