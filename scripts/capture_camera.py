@@ -26,9 +26,12 @@ CAMERAS = {
     "capitola": "https://stage-ams.srv.axds.co/stream/adaptive/cencoos/capitola_wharf/hls.m3u8",
     "carpinteria": "https://stage-ams.srv.axds.co/stream/adaptive/sccoos/carpinteria/hls.m3u8",
     "crescent-beach": "https://stage-ams.srv.axds.co/stream/adaptive/cencoos/crescent_city/hls.m3u8",
+    "hayle": "https://camsecure.co/HLS/penellenzwebcam.m3u8",
+    "mawgan-porth": "https://camsecure.co/HLS/carolw.m3u8",
     "polzeath": "https://camsecure.uk/HLS/atlantichouse.m3u8",
 }
 OZOLIO_CAMERAS = {
+    "crooklets": ("CID_PXRL00000903", "https://www.aspects-holidays.co.uk/webcams/bude"),
     "fistral": ("CID_UUEL0000164B", "https://www.aspects-holidays.co.uk/webcams/newquay"),
     "porthmeor": ("CID_RPRZ0000098A", "https://www.aspects-holidays.co.uk/st-ives-porthmeor-webcam"),
 }
@@ -117,7 +120,7 @@ def capture(feed, clip):
         "-of", "default=noprint_wrappers=1:nokey=1", str(clip),
     ], text=True, timeout=10)
     if float(duration) < 4.5 or clip.stat().st_size > MAX_CLIP_BYTES:
-        raise SystemExit("Capture did not produce a usable five-second clip")
+        raise CameraUnavailable("Capture did not produce a usable five-second clip")
 
 
 def copy_clip(clip, output_dir):
@@ -278,7 +281,7 @@ def main():
         except FileNotFoundError:
             parser.exit(1, "Install FFmpeg and ensure ffmpeg and ffprobe are on PATH.\n")
         except (subprocess.SubprocessError, ValueError):
-            parser.exit(1, "The configured feed did not return a usable clip.\n")
+            return unavailable("The configured feed did not return a usable clip.")
         if use_snapshot and beach.get("frame") == f"frames/{clip.stem}.jpg":
             print("Skipping manhattan-beach: This webcam frame is already published.")
             return

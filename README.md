@@ -27,6 +27,8 @@ Open [the local demo](http://localhost:8000). You can also drop a clip named `BE
 
 Each scheduled run checks for a readable video stream before recording. It skips unavailable cameras and keeps their last published reports. Both maps list assessed feeds with a capture from the past 24 hours, so the last daylight report can remain visible overnight. A manual capture for a single beach reports a failed availability check as an error.
 
+Failed Pages deployments retry after 30 seconds and then 90 seconds using the same artifact. The final attempt reports any remaining failure.
+
 Cornwall capture runs hourly from 09:13 through 15:13 UTC. California capture runs hourly from 17:13 through 23:13 UTC. The map opens on Cornwall in daylight and on California after sunset or before sunrise in Cornwall. It estimates sunrise and sunset at Fistral using the [NOAA solar position equations](https://gml.noaa.gov/grad/solcalc/solareqns.PDF).
 
 | Beach ID | Source | Capture |
@@ -44,6 +46,12 @@ Cornwall capture runs hourly from 09:13 through 15:13 UTC. California capture ru
 | `fistral` | [Seaspray Cafe via Aspects Holidays](https://www.aspects-holidays.co.uk/webcams/newquay) | Uses the public webcam player. |
 | `porthmeor` | [Aspects Holidays Porthmeor webcam](https://www.aspects-holidays.co.uk/st-ives-porthmeor-webcam) | Public webcam player overlooking the beach at St Ives. |
 | `polzeath` | [Polzeath Beach House webcam](https://polzeathbeachhouse.co.uk/webcam/) | Direct live HLS across Hayle Bay. |
+| `crooklets` | [Crooklets Beach, Bude](https://www.aspects-holidays.co.uk/webcams/bude) | Scheduled clip capture |
+| `gwithian` | [Gwithian](https://www.camsecure.co.uk/Camsecure3/Gwithian_Beach_Webcam.html) | Webcam only |
+| `hayle` | [Hayle Beach](https://www.camsecure.co.uk/hayle_webcam.html) | Scheduled clip capture |
+| `mawgan-porth` | [Mawgan Porth](https://www.camsecure.co.uk/mawgan%20porth%20surf%20webcam.html) | Scheduled clip capture |
+| `watergate-bay` | [Watergate Bay](https://www.watergatebay.co.uk/webcam/) | Webcam only |
+| `porthtowan` | [Porthtowan](https://www.blue-bar.co.uk/webcam/) | Webcam only |
 
 For another camera, set `CAMERA_URL` to a direct HTTPS video URL for the selected beach. This also overrides a built-in feed.
 

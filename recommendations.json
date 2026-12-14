@@ -63,6 +63,72 @@
       "frame": "frames/polzeath_20261214T092711Z.jpg"
     },
     {
+      "id": "crooklets",
+      "name": "Crooklets Beach, Bude",
+      "region": "Cornwall",
+      "coordinates": [
+        50.8369,
+        -4.5538
+      ],
+      "webcamUrl": "https://www.aspects-holidays.co.uk/webcams/bude",
+      "source": "pending"
+    },
+    {
+      "id": "gwithian",
+      "name": "Gwithian",
+      "region": "Cornwall",
+      "coordinates": [
+        50.222,
+        -5.394
+      ],
+      "webcamUrl": "https://www.camsecure.co.uk/Camsecure3/Gwithian_Beach_Webcam.html",
+      "source": "webcam_only"
+    },
+    {
+      "id": "hayle",
+      "name": "Hayle Beach",
+      "region": "Cornwall",
+      "coordinates": [
+        50.198,
+        -5.429
+      ],
+      "webcamUrl": "https://www.camsecure.co.uk/hayle_webcam.html",
+      "source": "pending"
+    },
+    {
+      "id": "mawgan-porth",
+      "name": "Mawgan Porth",
+      "region": "Cornwall",
+      "coordinates": [
+        50.466,
+        -5.032
+      ],
+      "webcamUrl": "https://www.camsecure.co.uk/mawgan%20porth%20surf%20webcam.html",
+      "source": "pending"
+    },
+    {
+      "id": "watergate-bay",
+      "name": "Watergate Bay",
+      "region": "Cornwall",
+      "coordinates": [
+        50.443,
+        -5.043
+      ],
+      "webcamUrl": "https://www.watergatebay.co.uk/webcam/",
+      "source": "webcam_only"
+    },
+    {
+      "id": "porthtowan",
+      "name": "Porthtowan",
+      "region": "Cornwall",
+      "coordinates": [
+        50.287,
+        -5.244
+      ],
+      "webcamUrl": "https://www.blue-bar.co.uk/webcam/",
+      "source": "webcam_only"
+    },
+    {
       "id": "la-jolla-shores",
       "name": "La Jolla Shores",
       "region": "California",

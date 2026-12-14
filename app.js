@@ -210,7 +210,8 @@ async function loadRecommendations() {
     if (!beach.webcamUrl) return [];
     return [{
       id: beach.id, name: beach.name, region: beach.region, coordinates: beach.coordinates,
-      webcamUrl: beach.webcamUrl, suitability: "webcam_only", recommendation: "Watch the surf",
+      webcamUrl: beach.webcamUrl, suitability: "webcam_only",
+      recommendation: beach.source === "pending" ? "First assessment pending" : "Watch the surf",
       explanation: "",
     }];
   });
