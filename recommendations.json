@@ -163,7 +163,19 @@
         -5.043
       ],
       "webcamUrl": "https://www.watergatebay.co.uk/webcam/",
-      "source": "pending"
+      "source": "openai",
+      "mediaType": "still",
+      "capturedAt": "2026-12-14T10:07:53+00:00",
+      "analysedAt": "2026-12-14T10:12:20.158182+00:00",
+      "suitability": "favourable",
+      "recommendation": "Gentler surf for whitewater practice",
+      "explanation": "Visible small to modest breakers with widespread whitewater across the inside and light chop on the surface; conditions look more suitable for beginner whitewater practice than for clean, more advanced riding.",
+      "skillLevels": {
+        "beginner": "favourable",
+        "intermediate": "mixed",
+        "advanced": "mixed"
+      },
+      "frame": "frames/watergate-bay_20261214T100753Z.jpg"
     },
     {
       "id": "porthtowan",
