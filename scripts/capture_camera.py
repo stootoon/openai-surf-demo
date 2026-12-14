@@ -150,9 +150,11 @@ def player_frame(url):
             browser = playwright.chromium.launch(channel="chrome")
             page = browser.new_page()
             page.goto(url, wait_until="commit", timeout=20000)
-            player = page.frame_locator('iframe[src^="https://embed.cdn-surfline.com/cams/"]')
+            selector = 'iframe[src^="https://embed.cdn-surfline.com/cams/"]'
+            page.locator(selector).first.scroll_into_view_if_needed(timeout=25000)
+            player = page.frame_locator(selector).first
             video = player.locator("video").first
-            video.scroll_into_view_if_needed(timeout=25000)
+            video.wait_for(state="visible", timeout=25000)
             video.evaluate("v => { v.muted = true; v.play(); }")
             for _ in range(30):
                 page.wait_for_timeout(500)
@@ -168,12 +170,17 @@ def player_frame(url):
                 if encoded:
                     return base64.b64decode(encoded, validate=True)
     except Error as error:
-        raise CameraUnavailable("Could not read the public webcam player.") from error
+        reason = str(error).splitlines()[0].split(":")[0][:60]
+        raise CameraUnavailable(f"Public player failed at {reason}.") from error
     raise CameraUnavailable("The webcam did not start playing.")
 
 
 def capture_surf_frame(beach, workspace):
-    jpeg = player_frame(beach["webcamUrl"])
+    try:
+        jpeg = player_frame(beach["webcamUrl"])
+    except CameraUnavailable as error:
+        print(f"Retrying {beach['id']}: {error}")
+        jpeg = player_frame(beach["webcamUrl"])
     # Exclude timestamp and logo margins when checking for blank or fogged lenses.
     pixels = subprocess.run([
         "ffmpeg", "-v", "error", "-i", "-", "-vf", "crop=iw*0.8:ih*0.7,scale=160:90",
