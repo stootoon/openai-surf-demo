@@ -7,18 +7,18 @@
         50.4186,
         -5.1004
       ],
-      "suitability": "favourable",
-      "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible surf is mostly broken whitewater with a broad foamy shoreward area and some chop, with little clearly defined open-face surf.",
-      "analysedAt": "2026-12-20T14:21:19.458246+00:00",
+      "suitability": "mixed",
+      "recommendation": "Conditions look mixed",
+      "explanation": "A low-contrast shoreline view shows broad whitewater and frothy wash with some small choppy patches, but no clearly defined breaking wave faces are visible in these frames.",
+      "analysedAt": "2026-12-20T15:17:53.113869+00:00",
       "source": "openai",
-      "capturedAt": "2026-12-20T14:19:44+00:00",
+      "capturedAt": "2026-12-20T15:16:31+00:00",
       "skillLevels": {
-        "beginner": "favourable",
-        "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "beginner": "mixed",
+        "intermediate": "insufficient_evidence",
+        "advanced": "insufficient_evidence"
       },
-      "frame": "frames/fistral_20261220T141944Z.jpg",
+      "frame": "frames/fistral_20261220T151631Z.jpg",
       "mediaType": "clip"
     },
     {
@@ -31,16 +31,16 @@
       ],
       "suitability": "insufficient_evidence",
       "recommendation": "Insufficient visible evidence",
-      "explanation": "The clip is too blurry and overexposed to reliably identify breakers, whitewater, or chop, so surf suitability cannot be judged from visible evidence.",
+      "explanation": "The frames are very blurry and show no clearly discernible breakers, whitewater, or chop, so surf suitability cannot be reliably rated from visible evidence.",
       "source": "openai",
-      "capturedAt": "2026-12-20T14:19:51+00:00",
-      "analysedAt": "2026-12-20T14:21:26.269373+00:00",
+      "capturedAt": "2026-12-20T15:16:37+00:00",
+      "analysedAt": "2026-12-20T15:17:59.717462+00:00",
       "skillLevels": {
         "beginner": "insufficient_evidence",
         "intermediate": "insufficient_evidence",
         "advanced": "insufficient_evidence"
       },
-      "frame": "frames/porthmeor_20261220T141951Z.jpg",
+      "frame": "frames/porthmeor_20261220T151637Z.jpg",
       "mediaType": "clip"
     },
     {
@@ -53,16 +53,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "The clip shows widespread breaking waves with broad whitewater and scattered choppy, foamy sections across most of the visible surf zone.",
+      "explanation": "Wide, whitewater-filled surf with scattered breaking lines and some choppy texture across the bay; conditions look best for whitewater practice, with only limited visible organized peel for more experienced surfers.",
       "source": "openai",
-      "capturedAt": "2026-12-20T14:19:56+00:00",
-      "analysedAt": "2026-12-20T14:21:24.436598+00:00",
+      "capturedAt": "2026-12-20T15:16:42+00:00",
+      "analysedAt": "2026-12-20T15:17:58.100203+00:00",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "advanced": "mixed"
       },
-      "frame": "frames/polzeath_20261220T141956Z.jpg",
+      "frame": "frames/polzeath_20261220T151642Z.jpg",
       "mediaType": "clip"
     },
     {
@@ -76,17 +76,17 @@
       "webcamUrl": "https://www.aspects-holidays.co.uk/webcams/bude",
       "source": "openai",
       "mediaType": "clip",
-      "capturedAt": "2026-12-20T14:20:06+00:00",
-      "analysedAt": "2026-12-20T14:21:17.566618+00:00",
-      "suitability": "favourable",
-      "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Small visible breakers with a broad band of whitewater and some light chop; the surf looks most suitable for beginner whitewater practice, less ideal for more advanced riding.",
+      "capturedAt": "2026-12-20T15:16:48+00:00",
+      "analysedAt": "2026-12-20T15:17:51.742859+00:00",
+      "suitability": "mixed",
+      "recommendation": "Conditions look mixed",
+      "explanation": "Low, blurry coastal view with small visible lines of whitewater near the outer surf zone and some surface chop; no clear breaking detail is visible for a confident higher-skill rating.",
       "skillLevels": {
-        "beginner": "favourable",
-        "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "beginner": "mixed",
+        "intermediate": "insufficient_evidence",
+        "advanced": "insufficient_evidence"
       },
-      "frame": "frames/crooklets_20261220T142006Z.jpg"
+      "frame": "frames/crooklets_20261220T151648Z.jpg"
     },
     {
       "id": "gwithian",
@@ -99,17 +99,17 @@
       "webcamUrl": "https://www.sunset-surf.com/gwithian-webcam/",
       "source": "openai",
       "mediaType": "still",
-      "capturedAt": "2026-12-20T14:20:57+00:00",
-      "analysedAt": "2026-12-20T14:21:20.514981+00:00",
-      "suitability": "insufficient_evidence",
-      "recommendation": "Insufficient visible evidence",
-      "explanation": "The webcam view is very hazy and low-contrast, so visible breakers, whitewater, and chop cannot be assessed reliably from this still.",
+      "capturedAt": "2026-12-20T15:17:36+00:00",
+      "analysedAt": "2026-12-20T15:17:54.915665+00:00",
+      "suitability": "mixed",
+      "recommendation": "Conditions look mixed",
+      "explanation": "The surf scene shows broad lines of breaking waves with extensive whitewater across the mid and inner area, plus noticeable chop on the surface. Conditions look active and somewhat messy from this view, with no clear clean lines visible.",
       "skillLevels": {
-        "beginner": "insufficient_evidence",
-        "intermediate": "insufficient_evidence",
-        "advanced": "insufficient_evidence"
+        "beginner": "mixed",
+        "intermediate": "mixed",
+        "advanced": "mixed"
       },
-      "frame": "frames/gwithian_20261220T142057Z.jpg"
+      "frame": "frames/gwithian_20261220T151736Z.jpg"
     },
     {
       "id": "hayle",
@@ -122,17 +122,17 @@
       "webcamUrl": "https://www.camsecure.co.uk/hayle_webcam.html",
       "source": "openai",
       "mediaType": "clip",
-      "capturedAt": "2026-12-20T14:20:11+00:00",
-      "analysedAt": "2026-12-20T14:21:22.585794+00:00",
+      "capturedAt": "2026-12-20T15:16:53+00:00",
+      "analysedAt": "2026-12-20T15:17:56.347955+00:00",
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Multiple lines of surf are visible with widespread whitewater and choppy breaking sections across the view; no clean, clearly defined larger breakers stand out in these frames.",
+      "explanation": "Visible surf shows widespread breaking sections and patches of whitewater across the bay, with a choppy, uneven surface and a few more organized lines farther out.",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
         "advanced": "mixed"
       },
-      "frame": "frames/hayle_20261220T142011Z.jpg"
+      "frame": "frames/hayle_20261220T151653Z.jpg"
     },
     {
       "id": "mawgan-porth",
@@ -168,17 +168,17 @@
       "webcamUrl": "https://www.watergatebay.co.uk/webcam/",
       "source": "openai",
       "mediaType": "still",
-      "capturedAt": "2026-12-20T14:21:06+00:00",
-      "analysedAt": "2026-12-20T14:21:27.311436+00:00",
+      "capturedAt": "2026-12-20T15:17:42+00:00",
+      "analysedAt": "2026-12-20T15:18:01.044807+00:00",
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Low, spread-out breakers with broad areas of whitewater and some choppy surface texture are visible in this still.",
+      "explanation": "Visible surf shows multiple breaking lines with broad whitewater patches and some surface chop; the shoreward water looks comparatively calmer between bands. This appears suitable for beginner whitewater practice, while intermediate and advanced suitability is mixed based on the visible conditions.",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
         "advanced": "mixed"
       },
-      "frame": "frames/watergate-bay_20261220T142106Z.jpg"
+      "frame": "frames/watergate-bay_20261220T151742Z.jpg"
     },
     {
       "id": "porthtowan",
