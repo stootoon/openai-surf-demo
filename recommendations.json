@@ -300,16 +300,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible surf is dominated by extensive whitewater and choppy, breaking waves, with a few more open sections farther out. Good for beginner whitewater practice, poor for clean intermediate riding, and only mixed for advanced surfers because the surf looks messy but rideable in places.",
+      "explanation": "Visible surf is mostly broken up with broad whitewater and choppy surface texture, plus a few small, uneven lines farther out. This looks suitable for beginner whitewater practice, less consistent for intermediate surfers, and not very suitable for advanced surfing.",
       "source": "openai",
-      "capturedAt": "2026-12-29T23:16:22+00:00",
-      "analysedAt": "2026-12-29T23:16:32.708817+00:00",
+      "capturedAt": "2026-12-30T17:16:23+00:00",
+      "analysedAt": "2026-12-30T17:16:38.422854+00:00",
       "skillLevels": {
         "beginner": "favourable",
-        "intermediate": "unfavourable",
-        "advanced": "mixed"
+        "intermediate": "mixed",
+        "advanced": "unfavourable"
       },
-      "frame": "frames/capitola_20261229T231622Z.jpg",
+      "frame": "frames/capitola_20261230T171623Z.jpg",
       "mediaType": "clip"
     },
     {
@@ -320,18 +320,18 @@
         34.389,
         -119.518
       ],
-      "suitability": "unfavourable",
-      "recommendation": "Look for gentler waves elsewhere",
-      "explanation": "Visible surf is breaking in several lines offshore with broad whitewater spreading across the inside and noticeable chop near the reefy shoreline. The scene looks most suitable for intermediate surfers, while beginner whitewater practice appears poor due to the rocky shore and uneven foam field.",
+      "suitability": "mixed",
+      "recommendation": "Conditions look mixed",
+      "explanation": "Visible surf is mostly small, broken whitewater over a rocky shoreline with some light chop and a few small offshore breaking sections farther out; no clean, well-defined surf stands out in the frames.",
       "source": "openai",
-      "capturedAt": "2026-12-29T23:16:24+00:00",
-      "analysedAt": "2026-12-29T23:16:34.933853+00:00",
+      "capturedAt": "2026-12-30T17:16:29+00:00",
+      "analysedAt": "2026-12-30T17:16:40.544050+00:00",
       "skillLevels": {
-        "beginner": "unfavourable",
-        "intermediate": "favourable",
+        "beginner": "mixed",
+        "intermediate": "mixed",
         "advanced": "mixed"
       },
-      "frame": "frames/carpinteria_20261229T231624Z.jpg",
+      "frame": "frames/carpinteria_20261230T171629Z.jpg",
       "mediaType": "clip"
     },
     {
@@ -366,17 +366,17 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible surf shows multiple bands of breaking waves with broad whitewater and some surface chop; conditions look more suitable for beginner whitewater practice than for higher-level riding.",
+      "explanation": "Visible surf shows multiple breaking lines with broad whitewater and some choppy texture under overcast, hazy conditions. The beachbreak looks active enough for beginner whitewater practice, while the view suggests only mixed suitability for intermediate and advanced surfers from this single still.",
       "source": "openai",
       "webcamUrl": "https://www.youtube.com/watch?v=tBEIYdw1HeM",
-      "capturedAt": "2026-12-29T23:11:32+00:00",
-      "analysedAt": "2026-12-29T23:16:38.653914+00:00",
+      "capturedAt": "2026-12-30T17:11:42+00:00",
+      "analysedAt": "2026-12-30T17:16:41.771708+00:00",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
         "advanced": "mixed"
       },
-      "frame": "frames/manhattan-beach_20261229T231132Z.jpg",
+      "frame": "frames/manhattan-beach_20261230T171142Z.jpg",
       "mediaType": "still"
     },
     {
