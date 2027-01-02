@@ -9,16 +9,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible small shoreward wave lines with limited whitewater, some choppy surface texture, and breaking around the rocks; overall it looks better for simple whitewater practice than for more advanced surfing.",
-      "analysedAt": "2027-01-02T14:17:40.510068+00:00",
+      "explanation": "Visible shorebreak/reef-edge whitewater is spread across multiple lines, with choppy surface texture and rocks/reef creating uneven breaking sections; conditions look better for basic whitewater practice than for cleaner intermediate or advanced rides.",
+      "analysedAt": "2027-01-02T15:17:17.048562+00:00",
       "source": "openai",
-      "capturedAt": "2027-01-02T14:16:09+00:00",
+      "capturedAt": "2027-01-02T15:15:51+00:00",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
         "advanced": "unfavourable"
       },
-      "frame": "frames/fistral_20270102T141609Z.jpg",
+      "frame": "frames/fistral_20270102T151551Z.jpg",
       "mediaType": "clip"
     },
     {
@@ -31,16 +31,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible small-to-moderate breakers with broad whitewater across the inside and some choppy surface texture; the surf looks more suited to beginner whitewater practice than to advanced wave riding.",
+      "explanation": "The clip shows a surf zone with visible breaking waves and broad whitewater across the bay, plus some choppy surface texture and rocky water on the right. Conditions look more suitable for beginner whitewater practice than for higher-skill performance surfing.",
       "source": "openai",
-      "capturedAt": "2027-01-02T14:16:16+00:00",
-      "analysedAt": "2027-01-02T14:17:48.553558+00:00",
+      "capturedAt": "2027-01-02T15:15:59+00:00",
+      "analysedAt": "2027-01-02T15:17:25.128706+00:00",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "advanced": "mixed"
       },
-      "frame": "frames/porthmeor_20270102T141616Z.jpg",
+      "frame": "frames/porthmeor_20270102T151559Z.jpg",
       "mediaType": "clip"
     },
     {
@@ -53,16 +53,16 @@
       ],
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "A wide bay with visible small breakers, broad whitewater, and some light chop; surf looks most suitable for beginner whitewater practice, with only limited quality for higher-level surfing.",
+      "explanation": "Multiple small, shore-parallel breaking lines are visible with broad whitewater patches and light chop across the bay; conditions look more suitable for whitewater practice than for higher-performance surfing.",
       "source": "openai",
-      "capturedAt": "2027-01-02T14:16:21+00:00",
-      "analysedAt": "2027-01-02T14:17:46.155566+00:00",
+      "capturedAt": "2027-01-02T15:16:04+00:00",
+      "analysedAt": "2027-01-02T15:17:22.998704+00:00",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "advanced": "mixed"
       },
-      "frame": "frames/polzeath_20270102T141621Z.jpg",
+      "frame": "frames/polzeath_20270102T151604Z.jpg",
       "mediaType": "clip"
     },
     {
@@ -76,17 +76,17 @@
       "webcamUrl": "https://www.aspects-holidays.co.uk/webcams/bude",
       "source": "openai",
       "mediaType": "clip",
-      "capturedAt": "2027-01-02T14:16:25+00:00",
-      "analysedAt": "2027-01-02T14:17:37.890920+00:00",
+      "capturedAt": "2027-01-02T15:16:10+00:00",
+      "analysedAt": "2027-01-02T15:17:14.711992+00:00",
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Small, scattered breakers with limited whitewater and a generally calm, lightly choppy surface; conditions look more suitable for whitewater practice than for advanced surfing.",
+      "explanation": "Visible small breakers and scattered whitewater lines appear offshore, with generally light chop across the bay and a few rougher patches near the right-hand rocks. The surf looks suitable for beginner whitewater practice, while intermediate and advanced suitability appears mixed based on the modest, uneven breaking seen.",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
-        "advanced": "unfavourable"
+        "advanced": "mixed"
       },
-      "frame": "frames/crooklets_20270102T141625Z.jpg"
+      "frame": "frames/crooklets_20270102T151610Z.jpg"
     },
     {
       "id": "gwithian",
@@ -99,17 +99,17 @@
       "webcamUrl": "https://www.sunset-surf.com/gwithian-webcam/",
       "source": "openai",
       "mediaType": "still",
-      "capturedAt": "2027-01-02T14:17:18+00:00",
-      "analysedAt": "2027-01-02T14:17:42.389963+00:00",
+      "capturedAt": "2027-01-02T15:16:53+00:00",
+      "analysedAt": "2027-01-02T15:17:18.891489+00:00",
       "suitability": "mixed",
       "recommendation": "Conditions look mixed",
-      "explanation": "Visible surf is small to moderate with scattered breaking sections and bands of whitewater, plus some surface chop. The scene looks more suitable for general surf viewing or light practice than for clearly defined quality waves.",
+      "explanation": "Visible surf appears small to modest with a narrow band of breaking waves and whitewater near shore, plus some light chop on the surface. Image distance and haze limit detail, so conditions look only moderately suitable across skill levels from this view.",
       "skillLevels": {
         "beginner": "mixed",
         "intermediate": "mixed",
         "advanced": "mixed"
       },
-      "frame": "frames/gwithian_20270102T141718Z.jpg"
+      "frame": "frames/gwithian_20270102T151653Z.jpg"
     },
     {
       "id": "hayle",
@@ -122,17 +122,17 @@
       "webcamUrl": "https://www.camsecure.co.uk/hayle_webcam.html",
       "source": "openai",
       "mediaType": "clip",
-      "capturedAt": "2027-01-02T14:16:30+00:00",
-      "analysedAt": "2027-01-02T14:17:44.352469+00:00",
+      "capturedAt": "2027-01-02T15:16:16+00:00",
+      "analysedAt": "2027-01-02T15:17:21.208104+00:00",
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Small visible breakers near the shoreline with a thin line of whitewater and generally light chop; the surf looks more suited to beginner whitewater practice than more advanced riding.",
+      "explanation": "Small scattered white patches and low chop are visible on the water, with no clear large breakers in view. The scene suggests modest surf conditions for whitewater practice, while evidence for more advanced wave riding is limited.",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
-        "advanced": "mixed"
+        "advanced": "insufficient_evidence"
       },
-      "frame": "frames/hayle_20270102T141630Z.jpg"
+      "frame": "frames/hayle_20270102T151616Z.jpg"
     },
     {
       "id": "mawgan-porth",
@@ -168,17 +168,17 @@
       "webcamUrl": "https://www.watergatebay.co.uk/webcam/",
       "source": "openai",
       "mediaType": "still",
-      "capturedAt": "2027-01-02T14:17:25+00:00",
-      "analysedAt": "2027-01-02T14:17:51.375845+00:00",
+      "capturedAt": "2027-01-02T15:17:02+00:00",
+      "analysedAt": "2027-01-02T15:17:28.231395+00:00",
       "suitability": "favourable",
       "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible breakers are small to moderate with broad whitewater bands and some surface chop; the scene looks more suitable for beginner whitewater practice than for more advanced surfing.",
+      "explanation": "Visible small to moderate breaking waves with spread-out whitewater and a fair amount of surface chop. The scene looks most suitable for beginner whitewater practice, while intermediate and advanced surf quality appears mixed from this single still.",
       "skillLevels": {
         "beginner": "favourable",
         "intermediate": "mixed",
         "advanced": "mixed"
       },
-      "frame": "frames/watergate-bay_20270102T141725Z.jpg"
+      "frame": "frames/watergate-bay_20270102T151702Z.jpg"
     },
     {
       "id": "porthtowan",
@@ -191,17 +191,17 @@
       "webcamUrl": "https://www.blue-bar.co.uk/webcam/",
       "source": "openai",
       "mediaType": "still",
-      "capturedAt": "2027-01-02T14:17:34+00:00",
-      "analysedAt": "2027-01-02T14:17:49.900438+00:00",
-      "suitability": "favourable",
-      "recommendation": "Gentler surf for whitewater practice",
-      "explanation": "Visible surf shows multiple breaking lines with widespread whitewater and some chop across the wave face; conditions look active but clearly defined in this view.",
+      "capturedAt": "2027-01-02T15:17:11+00:00",
+      "analysedAt": "2027-01-02T15:17:26.556409+00:00",
+      "suitability": "mixed",
+      "recommendation": "Conditions look mixed",
+      "explanation": "Visible surf shows multiple breaking lines with broad whitewater across the mid and inner zone, plus some surface chop. Conditions appear usable but not especially clean from this still image.",
       "skillLevels": {
-        "beginner": "favourable",
-        "intermediate": "favourable",
-        "advanced": "favourable"
+        "beginner": "mixed",
+        "intermediate": "mixed",
+        "advanced": "mixed"
       },
-      "frame": "frames/porthtowan_20270102T141734Z.jpg"
+      "frame": "frames/porthtowan_20270102T151711Z.jpg"
     },
     {
       "id": "la-jolla-shores",
